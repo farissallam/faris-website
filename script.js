@@ -198,7 +198,9 @@
       wa: "Hi Faris, I found your website and I'd like to talk about growing my app / business.",
       sending: "Sending…",
       ok: "Thanks! Your details were sent. I'll get back to you soon.",
-      err: "Something went wrong. Please message me on WhatsApp instead.",
+      err: "The form couldn’t be sent right now. Your details are still here — send them to me on WhatsApp in one tap:",
+      errBtn: "Send these details on WhatsApp",
+      lead: ["New inquiry from the website", "Name", "Email", "WhatsApp", "Link", "Business type", "Monthly ad spend", "Main problem"],
       invalid: "Please fill in your name, a valid email and the main problem.",
       title: "Faris Sallam · Performance Marketer for Mobile Apps"
     },
@@ -206,7 +208,9 @@
       wa: "أهلًا فارس، شفت موقعك وحابب أتكلم معك عن تنمية تطبيقي / البزنس الخاص بي.",
       sending: "جارٍ الإرسال…",
       ok: "شكرًا! وصلتني بياناتك وسأتواصل معك قريبًا.",
-      err: "حدث خطأ. من فضلك راسلني على واتساب.",
+      err: "تعذّر إرسال النموذج الآن. بياناتك ما زالت هنا، أرسلها لي على واتساب بضغطة واحدة:",
+      errBtn: "أرسل هذه البيانات على واتساب",
+      lead: ["استفسار جديد من الموقع", "الاسم", "البريد الإلكتروني", "واتساب", "الرابط", "نوع البزنس", "الإنفاق الإعلاني الشهري", "المشكلة الأساسية"],
       invalid: "من فضلك اكتب اسمك وبريدًا صحيحًا والمشكلة الأساسية.",
       title: "فارس سلّام · مسوّق أداء لتطبيقات الموبايل"
     }
@@ -312,18 +316,40 @@
       _captcha: "false"
     };
 
+    // If the form service fails, hand the same details to WhatsApp so the lead isn't lost.
+    function showFallback() {
+      var L = MSG[lang].lead;
+      var lines = [L[0], "", L[1] + ": " + data.name, L[2] + ": " + data.email];
+      if (data.whatsapp) lines.push(L[3] + ": " + data.whatsapp);
+      if (data.link) lines.push(L[4] + ": " + data.link);
+      lines.push(L[5] + ": " + data.business_type, L[6] + ": " + data.monthly_spend, "", L[7] + ":", data.message);
+      var text = lines.join("\n");
+      status.className = "form-status err";
+      status.textContent = MSG[lang].err + " ";
+      var a = document.createElement("a");
+      a.className = "btn btn-primary btn-sm fallback-btn";
+      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+      a.target = "_blank"; a.rel = "noopener";
+      a.textContent = MSG[lang].errBtn;
+      status.appendChild(a);
+    }
+
+    var ctrl = "AbortController" in window ? new AbortController() : null;
+    var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 15000);
+
     fetch(FORM_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && String(res.j.success) !== "false") {
           status.className = "form-status ok"; status.textContent = MSG[lang].ok; form.reset();
         } else { throw new Error(res.j && res.j.message); }
       })
-      .catch(function () { status.className = "form-status err"; status.textContent = MSG[lang].err; })
-      .then(function () { btn.disabled = false; btn.textContent = label; });
+      .catch(showFallback)
+      .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = label; });
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();

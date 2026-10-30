@@ -275,7 +275,8 @@ html[dir="rtl"] .about-pill { left: auto; right: 20px; font-family: "Shrikhand",
 .form .btn[disabled] { opacity: .6; cursor: wait; }
 .form-status { font-weight: 600; min-height: 26px; }
 .form-status.ok { background: var(--tint); border: var(--border-bold) solid var(--cobalt); border-radius: var(--radius-md); padding: 12px 16px; }
-.form-status.err { background: #fdecec; border: var(--border-bold) solid #b42318; border-radius: var(--radius-md); padding: 12px 16px; }
+.form-status.err { background: var(--tint); border: var(--border-bold) solid var(--cobalt); border-radius: var(--radius-md); padding: 12px 16px; }
+.fallback-btn { margin-top: var(--space-3); }
 .hp { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
 
 /* footer */
