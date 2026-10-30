@@ -2,7 +2,9 @@
   "use strict";
 
   var WHATSAPP = "201092849400";
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/faressallam1000@gmail.com";
+  // Web3Forms delivers submissions to faressallam1000@gmail.com (the address the key was issued to).
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+  var WEB3FORMS_KEY = "4aca7ae5-48d2-47a8-bdf3-53bb4cfa486a";
 
   var AR = {
     "skip": "تخطَّ إلى المحتوى",
@@ -296,7 +298,7 @@
     if (!msg.value.trim()) bad.push(msg);
     [name, email, msg].forEach(function (f) { f.classList.toggle("invalid", bad.indexOf(f) > -1); });
     if (bad.length) { status.className = "form-status err"; status.textContent = MSG[lang].invalid; bad[0].focus(); return; }
-    if (form.elements._honey.value) return;
+    if (form.elements.botcheck.checked) return;
 
     var btn = form.querySelector("button[type=submit]");
     var label = btn.textContent;
@@ -311,9 +313,10 @@
       monthly_spend: form.elements.monthly_spend.value,
       message: msg.value.trim(),
       language: lang,
-      _subject: "New lead from farissallam website: " + name.value.trim(),
-      _template: "table",
-      _captcha: "false"
+      access_key: WEB3FORMS_KEY,
+      subject: "New lead from farissallam website: " + name.value.trim(),
+      from_name: "Faris Sallam website",
+      replyto: email.value.trim()
     };
 
     // If the form service fails, hand the same details to WhatsApp so the lead isn't lost.
