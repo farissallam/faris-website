@@ -1,0 +1,7 @@
+# Private source material (kept local, not published)
+*.pdf
+Faris-Character.png
+faris-real-photo.jpeg
+
+# Local tooling
+.claude/
