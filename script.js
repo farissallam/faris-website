@@ -26,7 +26,7 @@
     "hero.st3": "نمو المبيعات الشهرية",
 
     "stat.spend.l": "إنفاق إعلاني تمت إدارته",
-    "stat.spend.n": "على Meta وTikTok وSnapchat وGoogle.",
+    "stat.spend.n": "على Meta و TikTok و Snapchat و Google.",
     "stat.rev.l": "إيرادات حققتها للعملاء",
     "stat.rev.n": "لتطبيقات ومتاجر إلكترونية وعقارات وشركات خدمات.",
     "stat.mkt.l": "الأسواق",
@@ -62,14 +62,14 @@
     "cat.clinic": "تجميل طبي",
     "cat.brand": "براند · شركة عالمية",
 
-    "cb.meta": "الرياض، السعودية · TikTok وSnapchat وMeta",
+    "cb.meta": "الرياض، السعودية · TikTok و Snapchat و Meta",
     "cb.h": "أعدت بناء تتبّع التطبيق المعطّل، ثم وسّعت التنزيلات حتى تجاوز الطلب طاقة التشغيل.",
     "cb.r1": "تنزيلات TikTok عبر SKAN",
     "cb.r2": "أفضل تكلفة تنزيل (الرياض · إناث · iOS 14+)",
     "cb.r3": "نسبة النقر على Snapchat من أكثر من 2M ظهور",
     "cb.d1": "ضبط قيم تحويل SKAdNetwork والـPostbacks عبر AppsFlyer، بعد أن كان iOS غير مرئي تمامًا.",
     "cb.d2": "ربط أحداث الإضافة للسلة والشراء بكل SDK للمنصات مع فريق التطوير.",
-    "cb.d3": "فصل الحملات بين iOS وAndroid مع اتجاه إبداعي خاص بكل منصة.",
+    "cb.d3": "فصل الحملات بين iOS و Android مع اتجاه إبداعي خاص بكل منصة.",
     "cb.d4": "أوقف العميل الحملات في اليوم الوطني السعودي لأن الطلبات تجاوزت طاقة التشغيل.",
 
     "th.meta": "السعودية · TikTok",
@@ -82,14 +82,14 @@
     "th.d3": "إعادة استهداف عبر واتساب وصفحة هبوط محسّنة من بيانات الأداء.",
     "th.d4": "إجمالي الإنفاق 6,288 ريال مقابل 1.47M ظهور.",
 
-    "re.meta": "السعودية · Google وSnapchat وTikTok وMeta",
+    "re.meta": "السعودية · Google و Snapchat و TikTok و Meta",
     "re.h": "أعطيت كل منصة دورًا واضحًا، فتضاعفت المبيعات الشهرية تقريبًا لبراند رائد في السلع الاستهلاكية.",
     "re.r1": "المبيعات الشهرية",
     "re.r2": "العائد على الإنفاق في Google Ads",
     "re.r3": "العائد على الإنفاق في Snapchat",
     "re.d1": "Mixpanel ولوحات متابعة لفهم دور كل منصة في القمع.",
     "re.d2": "خمس نسخ من كل إعلان رابح، واختبار نبرات وزوايا مختلفة.",
-    "re.d3": "إعادة بناء Google بحملات Performance Max وShopping وحصة ظهور 100% للبراند.",
+    "re.d3": "إعادة بناء Google بحملات Performance Max و Shopping وحصة ظهور 100% للبراند.",
     "re.d4": "نمت الطلبات من 679 إلى 1,230 والزيارات من 26K إلى 84K.",
 
     "eb.meta": "مصر · Meta",
@@ -115,7 +115,7 @@
     "ve.d1": "اختبار صيغ وزوايا متعددة للوصول إلى ما يجلب المشترين الجادّين.",
     "ve.d2": "بيع 13 وحدة رغم أن فريق المبيعات كان يواجه صعوبة في الإغلاق.",
 
-    "co.meta": "السعودية · TikTok وSnapchat",
+    "co.meta": "السعودية · TikTok و Snapchat",
     "co.h": "أصلحت التتبّع ودرّبت فريق مبيعات واتساب وفتحت جمهورين جديدين لمعهد إنجليزي عريق.",
     "co.r1": "تحويلات TikTok",
     "co.r2": "متوسط تكلفة التحويل",
@@ -134,7 +134,7 @@
     "bm.d2": "مجموعة إعلانية لكل خدمة مع قوائم كلمات سلبية متدرّجة.",
     "bm.d3": "مسار احتفاظ عبر واتساب على قاعدة العملاء لزيادة الحجوزات المتكررة.",
 
-    "jo.h": "الركيزة الرقمية لحملة 360° تخدم أكثر من 600 فرع، شاملة إطلاق Jotun Etirna وGotha Shield.",
+    "jo.h": "الركيزة الرقمية لحملة 360° تخدم أكثر من 600 فرع، شاملة إطلاق Jotun Etirna و Gotha Shield.",
     "jo.s1": "جنيه مبيعات عبر الموزعين",
     "jo.s2": "محادثة استشارة ألوان",
     "jo.s3": "تفاعل على أفضل الحملات",
@@ -144,9 +144,9 @@
     "svc.1.t": "تشخيص الاكتساب المدفوع",
     "svc.1.d": "مراجعة عميقة لحساباتك والتتبّع والقمع، توضّح بالضبط أين يتعثّر الأداء.",
     "svc.2.t": "إدارة الحملات",
-    "svc.2.d": "إدارة مباشرة على Meta وTikTok وSnapchat وGoogle، محسّنة على الأحداث التي تجلب المال.",
+    "svc.2.d": "إدارة مباشرة على Meta و TikTok و Snapchat و Google، محسّنة على الأحداث التي تجلب المال.",
     "svc.3.t": "القياس والتتبّع",
-    "svc.3.d": "إعداد AppsFlyer وSKAN وGA4 وMixpanel وGTM حتى تتحسن كل منصة على إشارة نظيفة.",
+    "svc.3.d": "إعداد AppsFlyer و SKAN و GA4 و Mixpanel و GTM حتى تتحسن كل منصة على إشارة نظيفة.",
     "svc.4.t": "نظام اختبار الإعلانات",
     "svc.4.d": "فرضيات وزوايا ونسخ بجدول واضح، لاكتشاف الرابح وتوسيعه قبل أن يُستهلك الإعلان.",
     "svc.5.t": "خطة التوسّع",
@@ -192,12 +192,30 @@
     "f.msg": "ما المشكلة الأساسية الآن؟",
     "f.send": "أرسل",
 
+    "work.more": "اعرض 4 دراسات حالة أخرى",
+    "jo.meta": "مصر · Meta و TikTok و YouTube و Google",
+    "jo.d1": "حملات براند مستمرة بإبداع مخصص لكل منصة: قصص على Meta، ومحتوى قصير على TikTok، وإعلانات قبل الفيديو على YouTube.",
+    "jo.d2": "مراحل تشويق وإطلاق واستمرار لمنتجي Jotun Etirna (داخلي) و Gotha Shield (خارجي).",
+    "jo.d3": "حملة رسائل ربطت المشترين بخدمة استشارة الألوان من Jotun.",
+    "jo.d4": "إنفاق إعلاني يتجاوز 10 ملايين جنيه عبر القنوات، بدون بيع إلكتروني مباشر: البيع تم في أكثر من 600 فرع.",
+    "next.t": "ماذا يحدث بعد ذلك",
+    "next.1": "أرد خلال ساعات قليلة، ودائمًا خلال 24 ساعة.",
+    "next.2": "نراجع أرقامك والقمع معًا.",
+    "next.3": "تحصل على رأيي في مكان تعثّر الأداء وما سأصلحه أولًا.",
+    "ct.qualify": "أعمل بأفضل شكل مع البراندات التي تنفق 5 آلاف دولار أو أكثر شهريًا على الإعلانات.",
+    "f.note": "أرد خلال ساعات قليلة، ودائمًا خلال 24 ساعة.",
     "foot.tag": "التنزيلات مجرد بداية. النمو المربح هو الهدف."
   };
 
   var MSG = {
     en: {
-      wa: "Hi Faris, I found your website and I'd like to talk about growing my app / business.",
+      wa: {
+        header: "Hi Faris, I found your website and want to talk about my ads.",
+        hero: "Hi Faris, I'm running paid ads and I'd like your read on where performance is stuck.",
+        work: "Hi Faris, I saw your case studies and I want results like these for my app / store.",
+        contact: "Hi Faris, here's my situation: ",
+        fab: "Hi Faris, quick question about my paid acquisition."
+      },
       sending: "Sending…",
       ok: "Thanks! Your details were sent. I'll get back to you soon.",
       err: "The form couldn’t be sent right now. Your details are still here — send them to me on WhatsApp in one tap:",
@@ -207,7 +225,13 @@
       title: "Faris Sallam · Performance Marketer for Mobile Apps"
     },
     ar: {
-      wa: "أهلًا فارس، شفت موقعك وحابب أتكلم معك عن تنمية تطبيقي / البزنس الخاص بي.",
+      wa: {
+        header: "أهلًا فارس، وصلت لموقعك وحابب أتكلم معك عن إعلاناتي.",
+        hero: "أهلًا فارس، عندي إعلانات مدفوعة شغالة وحابب أعرف رأيك أين يتعثّر الأداء.",
+        work: "أهلًا فارس، شفت دراسات الحالة وأريد نتائج مثلها لتطبيقي / متجري.",
+        contact: "أهلًا فارس، هذا وضعي باختصار: ",
+        fab: "أهلًا فارس، عندي سؤال سريع عن إعلاناتي المدفوعة."
+      },
       sending: "جارٍ الإرسال…",
       ok: "شكرًا! وصلتني بياناتك وسأتواصل معك قريبًا.",
       err: "تعذّر إرسال النموذج الآن. بياناتك ما زالت هنا، أرسلها لي على واتساب بضغطة واحدة:",
@@ -229,12 +253,25 @@
   if (/[?&]lang=ar/.test(location.search)) lang = "ar";
   if (/[?&]lang=en/.test(location.search)) lang = "en";
 
+  // Analytics: events go to GTM's dataLayer (GTM-57KBQXFK)
+  window.dataLayer = window.dataLayer || [];
+  function track(event, params) {
+    var o = { event: event, page_language: lang };
+    for (var k in params) o[k] = params[k];
+    window.dataLayer.push(o);
+  }
+
+  // Each WhatsApp button pre-fills its own message, so the chat shows where the lead came from
   function setWhatsApp() {
-    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MSG[lang].wa);
     document.querySelectorAll(".wa-link").forEach(function (a) {
-      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      var src = a.getAttribute("data-wa") || "fab";
+      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MSG[lang].wa[src] || MSG[lang].wa.fab);
+      a.target = "_blank"; a.rel = "noopener";
     });
   }
+  document.querySelectorAll(".wa-link").forEach(function (a) {
+    a.addEventListener("click", function () { track("whatsapp_click", { wa_location: a.getAttribute("data-wa") || "fab" }); });
+  });
 
   function apply(next) {
     lang = next;
@@ -253,12 +290,23 @@
 
   document.getElementById("langToggle").addEventListener("click", function () {
     apply(lang === "ar" ? "en" : "ar");
+    track("language_switch", {});
   });
   apply(lang);
 
   // Case study filters
   var chips = document.querySelectorAll(".chip");
   var cases = document.querySelectorAll(".case");
+  var caseGrid = document.querySelector(".cases");
+  var moreBtn = document.getElementById("showMore");
+  var moreWrap = moreBtn.parentNode;
+  caseGrid.classList.add("is-collapsed");
+  moreBtn.addEventListener("click", function () {
+    caseGrid.classList.remove("is-collapsed");
+    moreWrap.hidden = true;
+    moreBtn.setAttribute("aria-expanded", "true");
+    track("case_studies_show_more", {});
+  });
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
       var f = chip.getAttribute("data-filter");
@@ -270,8 +318,28 @@
       cases.forEach(function (card) {
         card.hidden = !(f === "all" || card.getAttribute("data-cat") === f);
       });
+      // a filtered view shows every match; "All" goes back to the short list unless already expanded
+      if (f !== "all") { caseGrid.classList.remove("is-collapsed"); moreWrap.hidden = true; }
+      else if (moreBtn.getAttribute("aria-expanded") !== "true") { caseGrid.classList.add("is-collapsed"); moreWrap.hidden = false; }
+      track("case_filter", { filter: f });
     });
   });
+
+  document.querySelectorAll("details.more").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      var card = d.closest(".case, .jotun");
+      var name = card && card.querySelector(".case-name");
+      track("case_study_expand", { case_name: name ? name.textContent.trim() : "" });
+    });
+  });
+
+  var scrolled75 = false;
+  window.addEventListener("scroll", function () {
+    if (scrolled75) return;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    if (max > 0 && scrollY / max >= 0.75) { scrolled75 = true; track("scroll_75", {}); }
+  }, { passive: true });
 
   // Reveal on scroll
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -327,6 +395,7 @@
       if (data.link) lines.push(L[4] + ": " + data.link);
       lines.push(L[5] + ": " + data.business_type, L[6] + ": " + data.monthly_spend, "", L[7] + ":", data.message);
       var text = lines.join("\n");
+      track("form_error", {});
       status.className = "form-status err";
       status.textContent = MSG[lang].err + " ";
       var a = document.createElement("a");
@@ -334,6 +403,7 @@
       a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
       a.target = "_blank"; a.rel = "noopener";
       a.textContent = MSG[lang].errBtn;
+      a.addEventListener("click", function () { track("whatsapp_click", { wa_location: "form_fallback" }); });
       status.appendChild(a);
     }
 
@@ -349,6 +419,7 @@
       .then(function (res) {
         if (res.ok && String(res.j.success) !== "false") {
           status.className = "form-status ok"; status.textContent = MSG[lang].ok; form.reset();
+          track("form_submit", { business_type: data.business_type, monthly_spend: data.monthly_spend });
         } else { throw new Error(res.j && res.j.message); }
       })
       .catch(showFallback)
