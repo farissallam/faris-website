@@ -18,12 +18,12 @@
   <meta property="og:site_name" content="Faris Sallam">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_AR">
-  <meta property="og:image" content="assets/faris-character.webp">
-  <meta property="og:image:alt" content="Illustrated portrait of Faris Sallam">
+  <meta property="og:image" content="assets/faris-photo.webp">
+  <meta property="og:image:alt" content="Faris Sallam">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Faris Sallam · Performance Marketer for Mobile Apps">
   <meta name="twitter:description" content="Installs are a starting point. Profitable growth is the goal. $5M+ ad spend managed, $30M+ revenue driven.">
-  <meta name="twitter:image" content="assets/faris-character.webp">
+  <meta name="twitter:image" content="assets/faris-photo.webp">
   <!-- Once the site has a domain: make og:image / twitter:image absolute URLs and add og:url + <link rel="canonical">. -->
   <meta name="theme-color" content="#f7f6f2">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -31,7 +31,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;800&family=Shrikhand&family=Titan+One&family=Lalezar&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -62,8 +62,6 @@
 
 <!-- Hero -->
 <section class="hero" id="top">
-  <svg class="blob blob-tr" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 -10 C80 30 140 0 170 40 C200 80 170 120 210 150 L210 -10 Z" fill="var(--sky)" stroke="var(--navy)" stroke-width="3"/></svg>
-  <svg class="blob blob-bl" viewBox="0 0 200 200" aria-hidden="true"><path d="M-10 60 C30 70 40 120 80 130 C120 140 130 180 120 210 L-10 210 Z" fill="var(--tint)" stroke="var(--navy)" stroke-width="3"/><circle cx="40" cy="160" r="16" fill="var(--cobalt)" stroke="var(--navy)" stroke-width="3"/></svg>
 
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -84,12 +82,21 @@
     </div>
 
     <div class="hero-art">
-      <div class="card fill-blue hero-card">
-        <img src="assets/faris-character.webp" alt="Illustrated portrait of Faris Sallam holding a phone with growth icons" width="900" height="900" fetchpriority="high">
+      <div class="web" id="skillWeb" dir="ltr">
+        <svg class="web-svg" aria-hidden="true"></svg>
+        <div class="web-me">
+          <span class="web-disc"></span>
+          <img src="assets/faris-cutout.webp" alt="Faris Sallam" width="408" height="720" fetchpriority="high">
+        </div>
       </div>
-      <div class="sticker sticker-a fill-pink"><b>2.18</b> <span data-i18n="hero.st1">SAR CPI</span><small>Clean Basket</small></div>
-      <div class="sticker sticker-b fill-yellow"><b>17.3x</b> <span>ROAS</span><small>EgyBeit</small></div>
-      <div class="sticker sticker-c fill-green"><b>+88%</b> <span data-i18n="hero.st3">monthly revenue</span><small>Rema</small></div>
+      <p class="web-hint" data-i18n="web.hint">Drag a skill. Tap a group to light it up.</p>
+      <ul class="sr-only" aria-label="Skills">
+        <li>Paid media: Meta Ads, TikTok Ads, Snapchat Ads, Google Ads</li>
+        <li>Tracking &amp; data: AppsFlyer, SKAN, GA4 + GTM, Meta CAPI, Mixpanel</li>
+        <li>AI agents: Claude Code, MCP servers, voice agents, RAG</li>
+        <li>Automation: n8n, Make, WhatsApp flows, CRM &amp; outbound</li>
+        <li>Creative &amp; CRO: creative testing, hooks &amp; angles, landing pages, Shopify</li>
+      </ul>
     </div>
   </div>
 
@@ -159,7 +166,6 @@
 
 <!-- Case studies -->
 <section class="section section-blue" id="work">
-  <svg class="hatch hatch-tr" viewBox="0 0 120 120" aria-hidden="true"><g stroke="var(--sky)" stroke-width="3" stroke-linecap="round"><path d="M10 30l14-14M34 30l14-14M58 30l14-14M82 30l14-14M10 60l14-14M34 60l14-14M58 60l14-14M82 60l14-14M10 90l14-14M34 90l14-14M58 90l14-14M82 90l14-14"/></g></svg>
   <div class="wrap">
     <div class="section-head">
       <h2 class="title title-light" data-i18n="work.title">Results, not promises</h2>
@@ -423,6 +429,11 @@
         <h3 data-i18n="svc.5.t">Scaling plan</h3>
         <p data-i18n="svc.5.d">Budget increases tied to evidence and to how your app or store actually makes money.</p>
       </article>
+      <article class="card fill-cream svc svc-ai">
+        <span class="svc-num">06</span>
+        <h3 data-i18n="svc.6.t">AI agents & marketing automation</h3>
+        <p data-i18n="svc.6.d">n8n and Make workflows, Claude with MCP, and AI agents that take reporting, lead follow-up and research off your team’s plate.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -473,13 +484,14 @@
       <h2 class="title" data-i18n="about.title">Hi, I’m Faris</h2>
       <p class="about-lede" data-i18n="about.p1">I’m a performance marketer focused on mobile apps. I help founders connect paid acquisition with real business outcomes through campaign optimization, clearer measurement and structured creative testing.</p>
       <p data-i18n="about.p2">I’ve managed more than $5M in ad spend for apps, e-commerce, real estate, education and service brands across Saudi Arabia, the UAE and Egypt, and I work with clients globally in English and Arabic.</p>
+      <p data-i18n="about.p3">I also build the systems around the ads: AI agents and automations with n8n, Make and Claude (MCP) that handle reporting, lead routing, WhatsApp follow-ups and research.</p>
       <ul class="ast-list about-list">
         <li data-i18n="about.l1">I fix tracking first, because no budget works without a clean signal.</li>
         <li data-i18n="about.l2">I look past the ad: landing pages, WhatsApp flows and sales follow-up.</li>
         <li data-i18n="about.l3">I report in plain language, with context for every number.</li>
       </ul>
       <div class="tools">
-        <span>Meta</span><span>TikTok</span><span>Snapchat</span><span>Google Ads</span><span>AppsFlyer</span><span>SKAN</span><span>GA4</span><span>GTM</span><span>Mixpanel</span><span>PostHog</span>
+        <span>Meta</span><span>TikTok</span><span>Snapchat</span><span>Google Ads</span><span>AppsFlyer</span><span>SKAN</span><span>GA4</span><span>GTM</span><span>Mixpanel</span><span>PostHog</span><span>n8n</span><span>Make</span><span>Claude Code</span><span>MCP</span><span>ElevenLabs</span><span>Shopify</span>
       </div>
     </div>
   </div>
@@ -487,7 +499,6 @@
 
 <!-- Contact -->
 <section class="section section-blue" id="contact">
-  <svg class="blob blob-tl" viewBox="0 0 200 200" aria-hidden="true"><path d="M-10 -10 L160 -10 C150 40 110 50 90 80 C70 110 30 100 -10 140 Z" fill="var(--tint)" stroke="var(--navy)" stroke-width="3"/></svg>
   <div class="wrap contact-grid">
     <div class="contact-copy">
       <h2 class="title title-light" data-i18n="ct.title">Let’s find what’s stuck</h2>
@@ -580,5 +591,6 @@
 </a>
 
 <script src="script.js"></script>
+<script src="web.js"></script>
 </body>
 </html>
