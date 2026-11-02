@@ -30,7 +30,7 @@
     "stat.rev.l": "إيرادات حققتها للعملاء",
     "stat.rev.n": "لتطبيقات ومتاجر إلكترونية وعقارات وشركات خدمات.",
     "stat.mkt.l": "الأسواق",
-    "stat.mkt.v": "السعودية · الإمارات · مصر",
+    "stat.mkt.v": "مصر · الخليج",
     "stat.mkt.n": "وأعمل مع مؤسسين وفرق نمو حول العالم.",
 
     "pain.title": "هل هذا مألوف؟",
@@ -62,17 +62,17 @@
     "cat.clinic": "تجميل طبي",
     "cat.brand": "براند · شركة عالمية",
 
-    "cb.meta": "الرياض، السعودية · TikTok و Snapchat و Meta",
+    "cb.meta": "الخليج · TikTok و Snapchat و Meta",
     "cb.h": "أعدت بناء تتبّع التطبيق المعطّل، ثم وسّعت التنزيلات حتى تجاوز الطلب طاقة التشغيل.",
     "cb.r1": "تنزيلات TikTok عبر SKAN",
-    "cb.r2": "أفضل تكلفة تنزيل (الرياض · إناث · iOS 14+)",
+    "cb.r2": "أفضل تكلفة تنزيل (إناث · iOS 14+)",
     "cb.r3": "نسبة النقر على Snapchat من أكثر من 2M ظهور",
     "cb.d1": "ضبط قيم تحويل SKAdNetwork والـPostbacks عبر AppsFlyer، بعد أن كان iOS غير مرئي تمامًا.",
     "cb.d2": "ربط أحداث الإضافة للسلة والشراء بكل SDK للمنصات مع فريق التطوير.",
     "cb.d3": "فصل الحملات بين iOS و Android مع اتجاه إبداعي خاص بكل منصة.",
-    "cb.d4": "أوقف العميل الحملات في اليوم الوطني السعودي لأن الطلبات تجاوزت طاقة التشغيل.",
+    "cb.d4": "أوقف العميل الحملات في اليوم الوطني لأن الطلبات تجاوزت طاقة التشغيل.",
 
-    "th.meta": "السعودية · TikTok",
+    "th.meta": "الخليج · TikTok",
     "th.h": "بناء قمع اكتساب كامل لمنصة تعلّم الأطفال الذكاء الاصطناعي والبرمجة، بدءًا من وعي شبه معدوم.",
     "th.r1": "عملاء محتملون مؤهلون",
     "th.r2": "تكلفة العميل المحتمل",
@@ -82,7 +82,7 @@
     "th.d3": "إعادة استهداف عبر واتساب وصفحة هبوط محسّنة من بيانات الأداء.",
     "th.d4": "إجمالي الإنفاق 6,288 ريال مقابل 1.47M ظهور.",
 
-    "re.meta": "السعودية · Google و Snapchat و TikTok و Meta",
+    "re.meta": "الخليج · Google و Snapchat و TikTok و Meta",
     "re.h": "أعطيت كل منصة دورًا واضحًا، فتضاعفت المبيعات الشهرية تقريبًا لبراند رائد في السلع الاستهلاكية.",
     "re.r1": "المبيعات الشهرية",
     "re.r2": "العائد على الإنفاق في Google Ads",
@@ -107,7 +107,7 @@
     "at.r2": "إجمالي المبيعات في شهر",
     "at.r3": "متوسط قيمة الطلب",
 
-    "ve.meta": "الرياض، السعودية · Snapchat",
+    "ve.meta": "الخليج · Snapchat",
     "ve.h": "نقلت مطوّرًا عقاريًا معروفًا على الأرض إلى الديجيتال، وجلبت مشترين جادّين لمشروعي فيرساي 14 و15.",
     "ve.r1": "عملاء محتملون",
     "ve.r2": "نسبة التأهيل",
@@ -115,7 +115,7 @@
     "ve.d1": "اختبار صيغ وزوايا متعددة للوصول إلى ما يجلب المشترين الجادّين.",
     "ve.d2": "بيع 13 وحدة رغم أن فريق المبيعات كان يواجه صعوبة في الإغلاق.",
 
-    "co.meta": "السعودية · TikTok و Snapchat",
+    "co.meta": "الخليج · TikTok و Snapchat",
     "co.h": "أصلحت التتبّع ودرّبت فريق مبيعات واتساب وفتحت جمهورين جديدين لمعهد إنجليزي عريق.",
     "co.r1": "تحويلات TikTok",
     "co.r2": "متوسط تكلفة التحويل",
@@ -124,8 +124,8 @@
     "co.d2": "زوايا جديدة: التطور المهني للشباب، ودخل إضافي لربّات البيوت.",
     "co.d3": "أفضل حملة: 3,215 تحويلًا بتكلفة 1.47 ريال للتحويل.",
 
-    "bm.meta": "دبي، الإمارات · Google Search",
-    "bm.h": "أعدت هيكلة واحدة من أغلى فئات البحث في دبي، بحيث تُحسَّن كل خدمة على حدة.",
+    "bm.meta": "الخليج · Google Search",
+    "bm.h": "أعدت هيكلة واحدة من أغلى فئات البحث في الخليج، بحيث تُحسَّن كل خدمة على حدة.",
     "bm.r1": "حجوزات مؤكدة في الذروة",
     "bm.perday": "/يوم",
     "bm.r2": "نسبة النقر في البحث",
@@ -166,7 +166,7 @@
 
     "about.title": "أهلًا، أنا فارس",
     "about.p1": "أنا مسوّق أداء متخصص في تطبيقات الموبايل. أساعد المؤسسين على ربط الاكتساب المدفوع بنتائج بزنس حقيقية من خلال تحسين الحملات ووضوح القياس واختبار منظّم للإعلانات.",
-    "about.p2": "أدرت أكثر من 5 ملايين دولار إنفاقًا إعلانيًا لتطبيقات ومتاجر إلكترونية وعقارات وتعليم وشركات خدمات في السعودية والإمارات ومصر، وأعمل مع عملاء حول العالم بالعربية والإنجليزية.",
+    "about.p2": "أدرت أكثر من 5 ملايين دولار إنفاقًا إعلانيًا لتطبيقات ومتاجر إلكترونية وعقارات وتعليم وشركات خدمات في مصر والخليج، وأعمل مع عملاء حول العالم بالعربية والإنجليزية.",
     "about.l1": "أبدأ بإصلاح التتبّع، لأن أي ميزانية لا تنجح بدون إشارة نظيفة.",
     "about.l2": "أنظر لما بعد الإعلان: صفحات الهبوط ومسارات واتساب ومتابعة المبيعات.",
     "about.l3": "أقدّم التقارير بلغة واضحة، ومع سياق لكل رقم.",
@@ -208,6 +208,7 @@
     "svc.6.t": "وكلاء ذكاء اصطناعي وأتمتة التسويق",
     "svc.6.d": "مسارات عمل على n8n و Make، و Claude مع MCP، ووكلاء ذكاء اصطناعي يرفعون عن فريقك التقارير ومتابعة العملاء والبحث.",
     "about.p3": "أبني أيضًا الأنظمة حول الإعلانات: وكلاء ذكاء اصطناعي وأتمتة على n8n و Make و Claude (MCP) تتولى التقارير وتوزيع العملاء ومتابعات واتساب والبحث.",
+    "mbar.form": "أرسل بياناتك",
     "foot.tag": "التنزيلات مجرد بداية. النمو المربح هو الهدف."
   };
 
@@ -218,7 +219,8 @@
         hero: "Hi Faris, I'm running paid ads and I'd like your read on where performance is stuck.",
         work: "Hi Faris, I saw your case studies and I want results like these for my app / store.",
         contact: "Hi Faris, here's my situation: ",
-        fab: "Hi Faris, quick question about my paid acquisition."
+        fab: "Hi Faris, quick question about my paid acquisition.",
+        sticky: "Hi Faris, I'm on your website and want to talk about my ads."
       },
       sending: "Sending…",
       ok: "Thanks! Your details were sent. I'll get back to you soon.",
@@ -234,7 +236,8 @@
         hero: "أهلًا فارس، عندي إعلانات مدفوعة شغالة وحابب أعرف رأيك أين يتعثّر الأداء.",
         work: "أهلًا فارس، شفت دراسات الحالة وأريد نتائج مثلها لتطبيقي / متجري.",
         contact: "أهلًا فارس، هذا وضعي باختصار: ",
-        fab: "أهلًا فارس، عندي سؤال سريع عن إعلاناتي المدفوعة."
+        fab: "أهلًا فارس، عندي سؤال سريع عن إعلاناتي المدفوعة.",
+        sticky: "أهلًا فارس، أنا على موقعك وحابب أتكلم معك عن إعلاناتي."
       },
       sending: "جارٍ الإرسال…",
       ok: "شكرًا! وصلتني بياناتك وسأتواصل معك قريبًا.",
@@ -344,6 +347,22 @@
     var max = document.documentElement.scrollHeight - innerHeight;
     if (max > 0 && scrollY / max >= 0.75) { scrolled75 = true; track("scroll_75", {}); }
   }, { passive: true });
+
+  // Mobile sticky bar: visible after the hero buttons leave the screen, hidden over the contact section
+  var mbar = document.getElementById("mbar");
+  if (mbar && "IntersectionObserver" in window) {
+    var heroOut = false, contactIn = false;
+    var syncBar = function () {
+      var on = heroOut && !contactIn;
+      mbar.classList.toggle("is-on", on);
+      mbar.setAttribute("aria-hidden", on ? "false" : "true");
+      mbar.querySelectorAll("a").forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+    };
+    new IntersectionObserver(function (es) { heroOut = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; syncBar(); })
+      .observe(document.querySelector(".hero-ctas"));
+    new IntersectionObserver(function (es) { contactIn = es[0].isIntersecting; syncBar(); }, { rootMargin: "0px 0px -30% 0px" })
+      .observe(document.getElementById("contact"));
+  }
 
   // Reveal on scroll
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
