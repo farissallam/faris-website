@@ -1,31 +1,31 @@
-# Faris Sallam: landing page
+# Faris Sallam — website
 
-Static, bilingual (English / Arabic RTL) landing page built on the Nagham design system.
-
-## Files
-
-- `index.html`: page content (English text is the default)
-- `styles.css`: Nagham tokens and layout
-- `script.js`: Arabic translations, language toggle, WhatsApp links, case-study filters, lead form
-- `assets/`: compressed hero character and About photo
-
-## Run locally
+Bilingual (English LTR / Arabic RTL) site for Faris Sallam, independent mobile app growth consultant. Zero-dependency Node static generator (Node ≥ 20) plus a small contact-form endpoint.
 
 ```bash
-python -m http.server 5173
+npm start            # build (preview mode) and serve on http://localhost:4173
+npm run build        # build into dist/
+npm run verify       # lint + site invariants + unit/integration tests
+npm run test:e2e     # real-browser checks (needs Playwright; screenshots in .e2e/)
 ```
 
-Then open http://localhost:5173. Add `?lang=ar` to open in Arabic.
+## Where things live
+- `content/` – all copy and articles (see `docs/content-guide.md`)
+- `src/lib/` – templates, SEO (canonical, hreflang, sitemap, JSON-LD)
+- `src/client/` – CSS and progressive-enhancement JS
+- `shared/validate.mjs` – form validation used by both browser and server
+- `server/` – static server + contact handler (`api/contact.js` is a Vercel-style adapter)
+- `public/assets/` – avatar, favicons, self-hosted fonts (Inter, Cairo)
+- `docs/` – launch checklist, URL inventory/redirects, content guide
 
-## Lead form
+## Preview vs production
+Default builds are **preview**: `noindex, nofollow` everywhere, no canonical/hreflang/sitemap/JSON-LD/GTM, `robots.txt` disallows all. The live build needs a verified origin:
 
-The form posts to Web3Forms, which emails each submission to
-`faressallam1000@gmail.com`. The access key (`WEB3FORMS_KEY` in `script.js`)
-is public by design: it can only send to that address. If sending ever
-fails, the form offers a one-tap WhatsApp message with the same details.
+```bash
+SITE_ENV=production SITE_ORIGIN=https://example.com npm run build
+```
 
-## Editing
+It fails without `SITE_ORIGIN`. See `.env.example` for all settings (contact delivery, GTM, booking URL) and `docs/launch-checklist.md` before releasing.
 
-- WhatsApp number and Web3Forms key: top of `script.js`.
-- Arabic text: the `AR` object in `script.js`, keyed by each element's `data-i18n`.
-- Hosting: any static host (Vercel, Netlify, GitHub Pages, cPanel). No build step.
+## Brand
+Colours and fonts follow the supplied Brand DNA (navy `#091A3E`, indigo `#29345D`, blue `#5074BF`, shirt `#EFE7E7`, cool `#BEBCC9`, warm `#F0BC9E`). The Brand DNA contains no standalone logo file, so the header uses the name "Faris Sallam" as a wordmark. The PDF itself is not committed.

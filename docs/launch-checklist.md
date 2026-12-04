@@ -1,0 +1,34 @@
+# Launch checklist
+
+Production is **blocked** until the owner approves the preview and supplies the items below. Nothing here is guessed.
+
+## 1. Owner-supplied settings
+- [ ] **Production origin** – the verified `https://…` address. Set `SITE_ENV=production` and `SITE_ORIGIN=https://…`. The production build refuses to run without it.
+- [ ] **Contact delivery destination** – `WEB3FORMS_ACCESS_KEY` *or* `CONTACT_WEBHOOK_URL`, owned and verified by the owner. (The key in the old site's public JavaScript was deliberately not reused. Web3Forms' free plan may block server-side calls; if a test submission is refused, use a paid key or a webhook.)
+- [ ] **Booking URL** (optional) – `BOOKING_URL`. No booking option is shown until it exists.
+- [ ] **GTM** – confirm container `GTM_ID`; in GTM replace the old `form_submit` / `whatsapp_click` triggers with `generate_lead` (params `form_id`, `page_language`) and `booking_click` (`link_location`). No personal data is ever pushed.
+- [ ] **Real publication dates** for both articles (`datePublished` / `dateModified` in `content/articles/*.mjs`). They are `null` on purpose; no date is invented or shown.
+- [ ] Confirm WhatsApp number and LinkedIn URL in `site.config.mjs`.
+- [ ] Review the contact page `dataNote` sentence (not part of supplied copy) so it matches the real delivery integration.
+
+## 2. Before go-live (on the preview)
+- [ ] Owner approves the preview in both languages on a phone and a desktop.
+- [ ] `npm run verify` and `npm run test:e2e` pass.
+- [ ] Send one real test inquiry through the configured destination; confirm it arrives and the success message appears only then.
+- [ ] Simulate a destination outage; confirm the failure message appears and no `generate_lead` fires.
+
+## 3. Hosting
+- [ ] Missing routes return **HTTP 404** and serve `/en/404.html` or `/ar/404.html` (by URL prefix), root `404.html` otherwise. `server/serve.mjs` does this; static hosts need the equivalent rule.
+- [ ] `/en/services` → 301 → `/en/services/` (trailing-slash canonical form).
+- [ ] `/api/contact` is routed to the contact handler (`server/serve.mjs`, or `api/contact.js` on Vercel-style hosts — untested there).
+- [ ] HTTPS is enforced; `SITE_ORIGIN` matches the final host so the Origin check on the form endpoint is active.
+- [ ] Preview hosts stay noindex (default builds do this automatically).
+
+## 4. After go-live
+- [ ] Verify the site in Google Search Console (same origin), submit `/sitemap.xml`, run URL Inspection on `/en/`, `/ar/`, both articles.
+- [ ] Confirm `robots.txt` references the sitemap, canonicals and hreflang are present (`view-source`), JSON-LD validates.
+- [ ] GTM Preview: submit a test lead → exactly one `generate_lead`.
+- [ ] Review at 2 and 6 weeks: impressions, clicks, queries, countries, landing pages, and **qualified inquiries**. Use this to decide what to write next and whether pages need changes.
+
+## 5. Not included until approved material exists
+Case studies, client names/logos, figures, testimonials. The previous site's versions remain in git history (commit `ec10076`) but were not verified or approved, so they are hidden. Re-adding them needs the owner's explicit approval (see `docs/content-guide.md`).

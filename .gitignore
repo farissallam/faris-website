@@ -5,3 +5,11 @@ faris-real-photo.jpeg
 
 # Local tooling
 .claude/
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+.e2e/
