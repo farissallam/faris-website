@@ -27,5 +27,8 @@ SITE_ENV=production SITE_ORIGIN=https://example.com npm run build
 
 It fails without `SITE_ORIGIN`. See `.env.example` for all settings (contact delivery, GTM, booking URL) and `docs/launch-checklist.md` before releasing.
 
+## Deploying (Vercel)
+`vercel.json` configures the build and routes. Set `WEB3FORMS_ACCESS_KEY` (and optionally `BOOKING_URL`) in the Vercel project's environment variables. Leave `SITE_ENV`/`SITE_ORIGIN` unset until the final domain is linked (the site stays noindex); then set both and redeploy. Details: `docs/launch-checklist.md`.
+
 ## Brand
 Colours and fonts follow the supplied Brand DNA (navy `#091A3E`, indigo `#29345D`, blue `#5074BF`, shirt `#EFE7E7`, cool `#BEBCC9`, warm `#F0BC9E`). The Brand DNA contains no standalone logo file, so the header uses the name "Faris Sallam" as a wordmark. The PDF itself is not committed.

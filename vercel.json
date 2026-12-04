@@ -1,0 +1,12 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "true",
+  "routes": [
+    { "src": "^/((?:en|ar)(?:/[^/.]+)*)$", "status": 308, "headers": { "Location": "/$1/" } },
+    { "handle": "filesystem" },
+    { "src": "^/ar(?:/.*)?$", "status": 404, "dest": "/ar/404.html" },
+    { "src": "^/en(?:/.*)?$", "status": 404, "dest": "/en/404.html" },
+    { "src": "/.*", "status": 404, "dest": "/404.html" }
+  ]
+}
