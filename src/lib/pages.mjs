@@ -33,7 +33,7 @@ function personLd(/** @type {Ctx} */ ctx, /** @type {"en"|"ar"} */ lang) {
     jobTitle: ctx.config.jobTitle[lang],
     url: `${o}${pagePath(lang, "about")}`,
     image: `${o}${ctx.config.assets.avatar.w1254}`,
-    sameAs: [ctx.config.social.linkedin],
+    sameAs: ctx.config.socials.map((x) => x.url),
   };
 }
 

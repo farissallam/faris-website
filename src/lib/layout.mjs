@@ -148,9 +148,12 @@ function renderFooter(ctx, page) {
   const links = /** @type {const} */ (["about", "services", "articles", "contact"])
     .map((k) => `<li><a href="${pagePath(lang, k)}">${esc(ui.nav[k])}</a></li>`)
     .join("\n        ");
-  const social = ctx.config.social.linkedin
-    ? `<li><a href="${esc(ctx.config.social.linkedin)}" rel="me noopener" target="_blank">${esc(ui.linkedin)}</a></li>`
-    : "";
+  const social = ctx.config.socials
+    .map(
+      (s) =>
+        `<li><a href="${esc(s.url)}" rel="me noopener" target="_blank" aria-label="${esc(s.name[lang])}" title="${esc(s.name[lang])}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="${s.path}"/></svg></a></li>`,
+    )
+    .join("\n        ");
   return `<footer class="site-footer">
   <div class="wrap foot">
     <p class="foot-tag">${esc(ui.footerTagline)}</p>
@@ -158,6 +161,10 @@ function renderFooter(ctx, page) {
       <ul class="foot-links">
         ${links}
         <li><a href="${switchHref}" hreflang="${other}" lang="${other}" data-lang-switch="${other}" aria-label="${esc(ui.switchName)}">${esc(ui.switchLabel)}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="${esc(ui.socialNav)}">
+      <ul class="social">
         ${social}
       </ul>
     </nav>

@@ -9,6 +9,7 @@ export const ar = {
     skip: "تخطَّ إلى المحتوى",
     menu: "القائمة",
     mainNav: "التنقل الرئيسي",
+    socialNav: "حسابات التواصل الاجتماعي",
     footerNav: "روابط التذييل",
     nav: { home: "الرئيسية", services: "الخدمات", articles: "المقالات", about: "عن فارس", contact: "تواصل" },
     switchLabel: "English",

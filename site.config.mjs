@@ -1,4 +1,5 @@
 // @ts-check
+import { socials } from "./site.social.mjs";
 /**
  * Site-level configuration. Everything environment-specific comes from env vars so the
  * same repo builds a safe preview or a production site.
@@ -39,7 +40,8 @@ export const config = {
   /** Existing GTM container from the previous site. Emitted only in production builds. */
   gtmId: env.GTM_ID === undefined ? "GTM-57KBQXFK" : env.GTM_ID,
   /** Verified profiles/contacts already published by the previous site. */
-  social: { linkedin: "https://www.linkedin.com/in/faris-sallam-mb/" },
+  socials,
+  social: { linkedin: socials.find((x) => x.key === "linkedin").url },
   whatsapp: { number: "201092849400", display: "+20 109 284 9400" },
   /** A verified scheduling link. Leave empty: no scheduling integration exists in the project yet. */
   bookingUrl: env.BOOKING_URL || "",

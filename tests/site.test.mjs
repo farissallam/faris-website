@@ -157,3 +157,16 @@ test("content model: both languages cover the same pages; every article is valid
   assert.equal(articles.filter((a) => a.lang === "ar").length, 1);
   for (const a of articles) assert.equal(a.datePublished, null, "dates must stay null until the owner confirms real ones");
 });
+
+test("footer social icons: all seven profiles, exact URLs, accessible names, safe external links", () => {
+  const urls = ["https://www.youtube.com/@farissallam_mobileApp", "https://www.tiktok.com/@farissallam_mobileapp", "https://www.instagram.com/farissalllam/", "https://www.linkedin.com/in/faris-sallam-mb", "https://x.com/faris_sallam", "https://www.threads.com/@farissalllam", "https://www.facebook.com/share/18voVmnkJh/"];
+  const names = { en: ["YouTube", "TikTok", "Instagram", "LinkedIn", "X", "Threads", "Facebook"], ar: ["يوتيوب", "تيك توك", "إنستجرام", "لينكدإن", "إكس", "ثريدز", "فيسبوك"] };
+  for (const lang of ["en", "ar"]) for (const p of [`${lang}/`, `${lang}/contact/`, `${lang}/articles/`]) {
+    const foot = page(p).match(/<ul class="social">([\s\S]*?)<\/ul>/)[1];
+    const links = [...foot.matchAll(/<a href="([^"]+)" rel="([^"]+)" target="_blank" aria-label="([^"]+)"/g)];
+    assert.deepEqual(links.map((m) => m[1]), urls, p);
+    assert.deepEqual(links.map((m) => m[3]), names[lang], p);
+    assert.ok(links.every((m) => /noopener/.test(m[2])));
+    assert.equal((foot.match(/<svg[^>]*aria-hidden="true"/g) || []).length, 7);
+  }
+});

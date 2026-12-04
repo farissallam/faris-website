@@ -281,6 +281,9 @@ html[lang="ar"] .prose { line-height: 2; }
 .foot-tag { color: var(--shirt); font-weight: 600; max-width: 34rem; }
 .foot-links { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
 .foot-links a { color: var(--cool); text-decoration: none; font-weight: 600; padding-block: .35rem; display: inline-block; }
+.social { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; }
+.social a { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--line-navy); color: var(--cool); transition: background .15s, color .15s, border-color .15s; }
+.social a:hover { background: var(--shirt); color: var(--navy); border-color: var(--shirt); }
 .foot-links a:hover { color: var(--shirt); text-decoration: underline; text-underline-offset: .2em; }
 .copy { font-size: .92rem; }
 
@@ -293,4 +296,9 @@ html[lang="ar"] .prose { line-height: 2; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 480px) {
+  .social { gap: .5rem; }
+  .social a { width: 2.5rem; height: 2.5rem; }
 }

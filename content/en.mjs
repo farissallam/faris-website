@@ -9,6 +9,7 @@ export const en = {
     skip: "Skip to content",
     menu: "Menu",
     mainNav: "Main",
+    socialNav: "Social media",
     footerNav: "Footer",
     nav: { home: "Home", services: "Services", articles: "Articles", about: "About", contact: "Contact" },
     switchLabel: "العربية",

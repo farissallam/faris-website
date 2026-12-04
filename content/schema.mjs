@@ -26,6 +26,7 @@
  * @property {string} copyrightName
  * @property {string} avatarAlt
  * @property {string} linkedin
+ * @property {string} socialNav
  * @property {string} whatsapp
  * @property {string} breadcrumb
  * @property {string} by
