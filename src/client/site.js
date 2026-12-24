@@ -31,6 +31,37 @@ document.querySelectorAll("[data-booking]").forEach((a) => a.addEventListener("c
 const form = document.querySelector("[data-contact-form]");
 if (form) initForm(form);
 
+/** Sends a validated inquiry. Resolves to { ok, errors?, error? }; ok only when the destination accepted it. */
+async function deliver(form, value, botcheck, lang) {
+  const post = async (url, body) => {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+    let json = null;
+    try { json = await res.json(); } catch {}
+    return { res, json };
+  };
+
+  const key = form.dataset.web3formsKey;
+  if (key) {
+    // Honeypot: real people never fill it. Answer like a success so bots learn nothing; nothing is delivered.
+    if (botcheck.trim()) return { ok: true };
+    const { name, email, link, stage, message } = value;
+    const { res, json } = await post(form.dataset.web3formsEndpoint, {
+      access_key: key,
+      subject: `New inquiry from the website: ${name}`,
+      from_name: "Faris Sallam website",
+      replyto: email,
+      name, email, message,
+      app_or_website: link || "-",
+      product_stage: stage || "-",
+      language: lang,
+    });
+    return { ok: res.ok && !!json && (json.success === true || json.success === "true") };
+  }
+
+  const { res, json } = await post(form.dataset.endpoint, { ...value, botcheck, language: lang });
+  return { ok: res.ok && !!json && json.ok === true, errors: res.status === 400 && json ? json.errors : undefined, error: json ? json.error : undefined };
+}
+
 function initForm(form) {
   const msgs = JSON.parse(form.dataset.messages);
   const lang = form.dataset.lang;
@@ -95,25 +126,19 @@ function initForm(form) {
     status.className = "status pending"; status.textContent = msgs.pending;
 
     try {
-      const res = await fetch(form.dataset.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...result.value, botcheck: data.botcheck || "", language: lang }),
-      });
-      let json = null;
-      try { json = await res.json(); } catch {}
+      const sent = await deliver(form, result.value, String(data.botcheck || ""), lang);
 
-      if (res.ok && json && json.ok === true) {
+      if (sent.ok) {
         // The destination accepted the message: only now do we confirm and count a lead.
         form.hidden = true;
         success.textContent = msgs.success; success.hidden = false; success.focus();
         form.reset();
         if (!leadSent) { leadSent = true; track("generate_lead", { form_id: "contact", page_language: lang }); }
-      } else if (res.status === 400 && json && json.errors) {
+      } else if (sent.errors) {
         status.className = "status"; status.textContent = "";
-        showErrors(json.errors);
+        showErrors(sent.errors);
       } else {
-        fail(json && json.error === "not_configured" ? form.dataset.previewNote || "" : "");
+        fail(sent.error === "not_configured" ? form.dataset.previewNote || "" : "");
       }
     } catch {
       fail("");

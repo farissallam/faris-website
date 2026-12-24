@@ -7,11 +7,11 @@ Production is **blocked** until the owner approves the preview and supplies the 
 - Environment variables are set in Vercel → Project → Settings → Environment Variables (never in the repo): `WEB3FORMS_ACCESS_KEY` (or `CONTACT_WEBHOOK_URL`), optionally `BOOKING_URL`.
 - **While the site stays on the default `*.vercel.app` address, leave `SITE_ENV` / `SITE_ORIGIN` unset.** The site is then built as a noindex preview, so search engines never index an address that will change.
 - **When the new domain is linked:** add it in Vercel → Domains, set `SITE_ENV=production` and `SITE_ORIGIN=https://<new-domain>` (also `GTM_ID` if different), redeploy, then do section 4.
-- Form emails go to the address the Web3Forms key was issued to. Create a key for the inbox that should receive inquiries, put it in `WEB3FORMS_ACCESS_KEY`. The key in the old site's public JavaScript (still in git history) delivers to the old inbox; disable it in Web3Forms once the new site is live.
+- Form emails go to the address the Web3Forms key was issued to. Create a key for the inbox that should receive inquiries, put it in `WEB3FORMS_ACCESS_KEY` and redeploy (it is read at build time). The key in the old site's public JavaScript (still in git history) delivers to the old inbox; disable it in Web3Forms once the new site is live.
 
 ## 1. Owner-supplied settings
 - [ ] **Production origin** – the verified `https://…` address. Set `SITE_ENV=production` and `SITE_ORIGIN=https://…`. The production build refuses to run without it.
-- [ ] **Contact delivery destination** – `WEB3FORMS_ACCESS_KEY` *or* `CONTACT_WEBHOOK_URL`, owned and verified by the owner. (The key in the old site's public JavaScript was deliberately not reused. Web3Forms' free plan may block server-side calls; if a test submission is refused, use a paid key or a webhook.)
+- [ ] **Contact delivery destination** – `WEB3FORMS_ACCESS_KEY` *or* `CONTACT_WEBHOOK_URL`, owned and verified by the owner. (The key in the old site's public JavaScript was deliberately not reused. The Web3Forms key is public by design: it is built into the contact page and the browser posts directly, because their free plan refuses server-side calls. Redeploy after changing it.)
 - [ ] **Booking URL** (optional) – `BOOKING_URL`. No booking option is shown until it exists.
 - [ ] **GTM** – confirm container `GTM_ID`; in GTM replace the old `form_submit` / `whatsapp_click` triggers with `generate_lead` (params `form_id`, `page_language`) and `booking_click` (`link_location`). No personal data is ever pushed.
 - [ ] **Real publication dates** for both articles (`datePublished` / `dateModified` in `content/articles/*.mjs`). They are `null` on purpose; no date is invented or shown.

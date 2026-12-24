@@ -204,6 +204,39 @@ await step("honeypot: a filled hidden field is never delivered", async () => {
   await ctx.close();
 });
 
+console.log("Direct browser delivery (Web3Forms key set)");
+await step("posts straight to Web3Forms, reports refusals, confirms only on acceptance, drops honeypot hits", async () => {
+  const key = "00000000-0000-4000-8000-000000000000", endpoint = "https://forms.invalid/submit";
+  const { ctx, page } = await newPage("desktop");
+  await page.route("**/en/contact/", async (r) => {
+    const res = await r.fetch();
+    await r.fulfill({ response: res, body: (await res.text()).replace(" data-contact-form", ` data-contact-form data-web3forms-key="${key}" data-web3forms-endpoint="${endpoint}"`) });
+  });
+  const sent = []; let accept = false, apiCalls = 0;
+  page.on("request", (r) => { if (r.url().endsWith("/api/contact")) apiCalls++; });
+  await page.route(endpoint, (r) => {
+    const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
+    if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers });
+    sent.push(r.request().postDataJSON());
+    return r.fulfill({ status: accept ? 200 : 403, headers, json: { success: accept } });
+  });
+  await page.goto(`${base}/en/contact/`);
+  await fill(page); await page.click("button[type=submit]");
+  await page.locator(".status.error").waitFor();
+  assert.equal(await page.locator("[data-success]").isVisible(), false);
+  accept = true; await page.click("button[type=submit]");
+  await page.locator("[data-success]").waitFor({ state: "visible" });
+  assert.equal(sent.length, 2); assert.equal(apiCalls, 0);
+  assert.equal(sent[1].access_key, key); assert.equal(sent[1].replyto, valid.email); assert.equal(sent[1].message, valid.message);
+
+  await page.goto(`${base}/en/contact/`);
+  await fill(page); await page.evaluate(() => { document.querySelector("input[name=botcheck]").value = "x"; });
+  await page.click("button[type=submit]");
+  await page.locator("[data-success]").waitFor({ state: "visible" });
+  assert.equal(sent.length, 2, "honeypot hit is not delivered");
+  await ctx.close();
+});
+
 console.log("Not-configured server");
 await step("with no delivery destination the form says it failed (never success) and flags the preview", async () => {
   const bare = createApp({ env: {} });
