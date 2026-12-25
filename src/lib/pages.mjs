@@ -1,7 +1,7 @@
 // @ts-check
 import { esc, inline, plain } from "./html.mjs";
-import { pagePath, articlePath, otherLang, PAGE_KEYS } from "./routes.mjs";
-import { trackingPage } from "./tracking-page.mjs";
+import { pagePath, articlePath, otherLang, PAGE_KEYS, CASE_IDS, casePath } from "./routes.mjs";
+import { trackingPage, trackingCasePage } from "./tracking-page.mjs";
 
 /** @typedef {import("./layout.mjs").Ctx} Ctx */
 /** @typedef {import("./layout.mjs").Page} Page */
@@ -52,6 +52,7 @@ export function buildAllPages(ctx) {
     add(aboutPage(ctx, lang), `${lang}/about/index.html`);
     add(contactPage(ctx, lang), `${lang}/contact/index.html`);
     add(trackingPage(ctx, lang, { portrait, pairs }), `${lang}/mobile-app-tracking/index.html`);
+    for (const id of CASE_IDS) add(trackingCasePage(ctx, lang, id, { pairs }), `${lang}/mobile-app-tracking/${id}/index.html`);
     add(notFoundPage(ctx, lang), `${lang}/404.html`);
   }
   add(notFoundPage(ctx, "en", "/404.html"), "404.html");

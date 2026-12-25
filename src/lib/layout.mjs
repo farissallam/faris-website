@@ -27,6 +27,8 @@ const NAV_KEYS = /** @type {const} */ (["home", "services", "articles", "about",
  * @property {object[]} [jsonld]
  * @property {string} [switchHref]      where the language switch points (defaults to the true equivalent)
  * @property {typeof NAV_KEYS[number]} [navCurrent]
+ * @property {{ href: string, label: string, loc: string }} [headerCta]   replaces the generic Contact button in the menu (landing pages)
+ * @property {string} [afterBody]       markup placed after the footer (sticky bar, dialogs)
  * @property {boolean} [exactCurrent]   mark the nav item aria-current="page" (vs "true" for a section)
  * @property {boolean} [preloadAvatar]
  * @property {string} body
@@ -100,6 +102,7 @@ ${page.kind === "entry" ? "" : `<a class="skip" href="#main">${esc(ui.skip)}</a>
 ${header}
 ${page.body}
 ${footer}
+${page.afterBody ?? ""}
 ${page.kind === "entry" ? "" : `<script type="module" src="${asset(ctx, "/assets/js/site.js")}"></script>`}
 </body>
 </html>
@@ -121,6 +124,7 @@ function renderHeader(ctx, page) {
 
   const items = NAV_KEYS.map((k) => {
     const current = page.navCurrent === k ? (page.exactCurrent ? ' aria-current="page"' : ' aria-current="true"') : "";
+    if (k === "contact" && page.headerCta) return `<li><a class="nav-cta" href="${esc(page.headerCta.href)}" data-cta="${esc(page.headerCta.loc)}">${esc(page.headerCta.label)}</a></li>`;
     const cls = k === "contact" ? ' class="nav-cta"' : "";
     return `<li><a href="${pagePath(lang, k)}"${cls}${current}>${esc(ui.nav[k])}</a></li>`;
   }).join("\n        ");

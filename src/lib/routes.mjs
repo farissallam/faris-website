@@ -18,3 +18,9 @@ export const otherLang = (lang) => (lang === "en" ? "ar" : "en");
 
 /** @param {"en"|"ar"} lang */
 export const dirOf = (lang) => (lang === "ar" ? "rtl" : "ltr");
+
+/** Full case-study pages live under the tracking landing page: /en/mobile-app-tracking/<case-id>/ */
+export const CASE_IDS = /** @type {const} */ (["ride-hailing-kuwait", "services-marketplace-australia"]);
+
+/** @param {"en"|"ar"} lang @param {string} id */
+export const casePath = (lang, id) => `${pagePath(lang, "tracking")}${id}/`;
