@@ -76,6 +76,47 @@ if (pageMain) {
 /* Forms (the contact form and the free tracking review request share this code) */
 document.querySelectorAll("[data-contact-form]").forEach(initForm);
 
+/** Sends a validated inquiry. Resolves to { ok, errors?, error? }; ok only when the destination accepted it. */
+async function deliver(form, value, botcheck, lang, tracking) {
+  const post = async (url, body) => {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+    let json = null;
+    try { json = await res.json(); } catch {}
+    return { res, json };
+  };
+
+  const key = form.dataset.web3formsKey;
+  if (key) {
+    // Honeypot: real people never fill it. Answer like a success so bots learn nothing; nothing is delivered.
+    if (botcheck.trim()) return { ok: true };
+    const { name, email, link, stage, message } = value;
+    const fields = tracking
+      ? {
+          subject: `Free tracking review request: ${name}${value.app ? ` (${value.app})` : ""}`,
+          form: tracking.form,
+          app_name: value.app || "-",
+          app_or_website: link || "-",
+          analytics_and_ad_tools: value.tools || "-",
+          country: value.country || "-",
+          whatsapp: value.whatsapp || "-",
+          campaign_source: JSON.stringify(tracking.source),
+        }
+      : { subject: `New inquiry from the website: ${name}`, app_or_website: link || "-", product_stage: stage || "-" };
+    const { res, json } = await post(form.dataset.web3formsEndpoint, {
+      access_key: key,
+      from_name: "Faris Sallam website",
+      replyto: email,
+      name, email, message,
+      language: lang,
+      ...fields,
+    });
+    return { ok: res.ok && !!json && (json.success === true || json.success === "true") };
+  }
+
+  const { res, json } = await post(form.dataset.endpoint, { ...value, ...(tracking || {}), botcheck, language: lang });
+  return { ok: res.ok && !!json && json.ok === true, errors: res.status === 400 && json ? json.errors : undefined, error: json ? json.error : undefined };
+}
+
 function initForm(form) {
   const msgs = JSON.parse(form.dataset.messages);
   const lang = form.dataset.lang;
@@ -148,17 +189,9 @@ function initForm(form) {
     if (isTracking) track("form_submit", { ...pageCtx(), form_id: formId });
 
     try {
-      const body = { ...result.value, botcheck: data.botcheck || "", language: lang };
-      if (isTracking) { body.form = formId; body.source = Object.fromEntries(SOURCE_KEYS.filter((k) => source[k]).map((k) => [k, source[k]])); }
-      const res = await fetch(form.dataset.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(body),
-      });
-      let json = null;
-      try { json = await res.json(); } catch {}
+      const sent = await deliver(form, result.value, String(data.botcheck || ""), lang, isTracking ? { form: formId, source: Object.fromEntries(SOURCE_KEYS.filter((k) => source[k]).map((k) => [k, source[k]])) } : null);
 
-      if (res.ok && json && json.ok === true) {
+      if (sent.ok) {
         // The destination accepted the message: only now do we confirm and count a lead.
         form.hidden = true;
         success.textContent = msgs.success; success.hidden = false; success.focus();
@@ -168,11 +201,11 @@ function initForm(form) {
           if (isTracking) track("generate_lead", { ...pageCtx(), form_id: formId, conversion_type: "free_tracking_review", lead_source: source.utm_source || source.referrer || "direct" });
           else track("generate_lead", { form_id: formId, page_language: lang });
         }
-      } else if (res.status === 400 && json && json.errors) {
+      } else if (sent.errors) {
         status.className = "status"; status.textContent = "";
-        showErrors(json.errors);
+        showErrors(sent.errors);
       } else {
-        fail(json && json.error === "not_configured" ? form.dataset.previewNote || "" : "");
+        fail(sent.error === "not_configured" ? form.dataset.previewNote || "" : "");
       }
     } catch {
       fail("");

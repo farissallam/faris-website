@@ -486,6 +486,10 @@ function contactPage(/** @type {Ctx} */ ctx, /** @type {"en"|"ar"} */ lang) {
     ? ""
     : ` data-preview-note="${esc("Preview build: inquiry delivery isn’t configured on this server (set WEB3FORMS_ACCESS_KEY or CONTACT_WEBHOOK_URL).")}"`;
 
+  const direct = cfg.web3forms.key
+    ? ` data-web3forms-key="${esc(cfg.web3forms.key)}" data-web3forms-endpoint="${esc(cfg.web3forms.endpoint)}"`
+    : "";
+
   const optional = `<span class="opt">(${esc(p.optional)})</span>`;
   const stage = (/** @type {string} */ v, /** @type {string} */ label) =>
     `<label class="radio"><input type="radio" name="stage" value="${v}"><span>${esc(label)}</span></label>`;
@@ -515,7 +519,7 @@ function contactPage(/** @type {Ctx} */ ctx, /** @type {"en"|"ar"} */ lang) {
   <section class="section band-paper" aria-label="${esc(p.h1)}">
     <div class="wrap contact-grid">
       <div class="form-card">
-        <form class="form" id="contact-form" method="post" action="${cfg.contactEndpoint}" novalidate data-contact-form data-endpoint="${cfg.contactEndpoint}" data-lang="${lang}" data-messages="${esc(JSON.stringify(messages))}"${previewNote}>
+        <form class="form" id="contact-form" method="post" action="${cfg.contactEndpoint}" novalidate data-contact-form data-endpoint="${cfg.contactEndpoint}" data-lang="${lang}" data-messages="${esc(JSON.stringify(messages))}"${previewNote}${direct}>
           <div class="field">
             <label for="f-name">${esc(p.labels.name)}</label>
             <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-required="true" aria-describedby="f-name-err">

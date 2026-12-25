@@ -175,6 +175,7 @@ export function trackingPage(ctx, lang, h) {
   const previewNote = cfg.isProduction
     ? ""
     : ` data-preview-note="${esc("Preview build: inquiry delivery isn’t configured on this server (set WEB3FORMS_ACCESS_KEY or CONTACT_WEBHOOK_URL).")}"`;
+  const direct = cfg.web3forms.key ? ` data-web3forms-key="${esc(cfg.web3forms.key)}" data-web3forms-endpoint="${esc(cfg.web3forms.endpoint)}"` : "";
   const opt = `<span class="opt">(${esc(f.optional)})</span>`;
   const field = (/** @type {string} */ id, /** @type {string} */ name, /** @type {string} */ label, /** @type {string} */ attrs = "", required = false, help = "") =>
     `<div class="field">
@@ -189,7 +190,7 @@ export function trackingPage(ctx, lang, h) {
       <div class="form-card">
         <h2 id="form-h">${esc(f.h2)}</h2>
         <p class="lede">${esc(f.intro)}</p>
-        <form class="form" id="tracking-form" method="post" action="${cfg.contactEndpoint}" novalidate data-contact-form data-form-id="tracking-review" data-endpoint="${cfg.contactEndpoint}" data-lang="${lang}" data-service="${SERVICE}" data-messages="${esc(JSON.stringify(messages))}"${previewNote}>
+        <form class="form" id="tracking-form" method="post" action="${cfg.contactEndpoint}" novalidate data-contact-form data-form-id="tracking-review" data-endpoint="${cfg.contactEndpoint}" data-lang="${lang}" data-service="${SERVICE}" data-messages="${esc(JSON.stringify(messages))}"${previewNote}${direct}>
           ${field("t-name", "name", f.labels.name, 'type="text" autocomplete="name" maxlength="120"', true)}
           ${field("t-email", "email", f.labels.email, 'type="email" autocomplete="email" inputmode="email" dir="ltr" maxlength="254"', true)}
           ${field("t-app", "app", f.labels.app, 'type="text" maxlength="120"')}
