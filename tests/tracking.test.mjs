@@ -123,9 +123,9 @@ test("evidence: every image exists, is a small WebP with dimensions, alt text an
   for (const lang of ["en", "ar"]) {
     const h = html(lang);
     const imgs = [...h.matchAll(/<img [^>]*src="\/assets\/evidence\/[^>]*>/g)].map((m) => m[0]);
-    assert.equal(imgs.length, 7);
+    assert.equal(imgs.length, Object.keys(evidence).length);
     for (const i of imgs) assert.ok(/ alt="[^"]{40,}"/.test(i) && /width="\d+"/.test(i) && /height="\d+"/.test(i) && /loading="lazy"/.test(i), i);
-    assert.equal((h.match(/<figcaption>/g) || []).length, 7);
+    assert.equal((h.match(/<figcaption>/g) || []).length, Object.keys(evidence).length);
   }
 });
 

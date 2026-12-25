@@ -42,6 +42,9 @@ Sources: PDF `1vRLIRCdu_rn0HTipnnyO42As3Lcck50S`, DOCX `190I_eFCc3ZhSKiFv2OR7evN
 | Landing-page tag container built from empty to published: 8 tags, 2 triggers, 7 variables, verified live | PDF | C |
 | 40+ event taxonomy with primary/secondary priority; AppsFlyer chosen over Branch | PDF | C — framed as **method**, not result |
 | AppsFlyer live view, 30 Nov–6 Dec: 64 attributions (16 paid, 48 organic) | `Appsflyer After Tracking Setup&Event Mapping.png` (`1sEmHuEaLhsS0_ScyWh9cCMrBRsEnkNzW`) | B |
+| Meta received events from AppsFlyer: 0 (9–14 Nov) → 52 activation / 3 purchase / 1 registration / 211 installs (23 Nov–6 Dec); small, last received 9–13 days before capture | `Meta Before Tracking Setup.png` (`1lt4qkg9a8jDyB305eFJjM5UBEpiMYn6x`), `Meta After Tracking Setup.png` (`1rbZcrg4eft__uOB6Q2cPY09FIs8xQYk9`) | B — different windows, stated on the page |
+| AppsFlyer before (7–13 Nov: no installs by source, events panel error) vs after (7 Nov–6 Dec: installs by source, top in-app events with counts) | `Appsflyer Before Tracking Setup&Event Mapping.png` (`17GfHss49oiKSlY08-P5JkUjGlsyfncNF`), `Appsflyer After Tracking Setup&Event Mapping.png` (`1X8nRa2fHjzLGH0jp8Q36pBTCrmWoWJ8p`) | B — windows differ, includes test traffic; stated on the page |
+| Installs by source, 30 Nov–6 Dec: 48 organic, 14 Google Ads, 2 Facebook Ads | `Appsflyer Platform Breakdown.png` (`1E7rGc1qWNNyxTm3Xqpjg1fWU8t-7uDo3`) | B — impressions/clicks shown, spend not |
 
 No revenue or growth claim is made for this case.
 
@@ -54,13 +57,15 @@ No revenue or growth claim is made for this case.
 
 | Item | Reason |
 |---|---|
-| Otasky Meta before/after screenshots | "After" still reads "No recent activity" and uses a different date window, so it doesn't prove improvement |
 | Otasky AppsFlyer cost and eCPI values | client financial detail; the two values are painted over in the published image (see §3), so the page makes no cost claim |
 | Clean Basket folder (`1YqTV1XBAzRl4AP60BvO36pkyUFvgHRH5`) | only 5 dashboard captures, no tracking narrative; one shows a personal email address |
 | Portfolio PDF figures (e.g. "+$100M revenue") | unverified, and the byline reads "Hisham Sallam / Senior Media Buyer" (unresolved) |
 | "Complete Profile" PDF (`1jWkuxb7Nc-94GhL4fv2dnFjaKnglEHIS`) | personal information, marked not to be shared |
 | Sijam "royal family visited"; duplicated "+270,000 SAR" figure | unverified / duplicated |
 | Otasky PDF byline "Saif Sallam", client legal name, client contact | must not be published |
+
+Note: the Otasky Meta and AppsFlyer before/after captures were first left out because the windows differ and the volumes are small.
+They are now included **with those limits written on the page** (captions + notes), and without any performance claim.
 
 ## 3. Redaction manifest
 
@@ -76,6 +81,11 @@ nothing is hidden with CSS. Coordinates are in the original image. Red annotatio
 | `ride-hailing-meta-events-before.webp` | `1N2ma8Jq2VHF-7PW28nr1ocAyXCK1te66` | 1 box: dataset name/ID (1470,50–1700,112) |
 | `ride-hailing-meta-events-after.webp` | `1mdafln537HlpweEFVxOac0eS51_B_Key` | 3 boxes: email top bar, app dropdown with avatar, dataset ID |
 | `marketplace-appsflyer-live.webp` | `1sEmHuEaLhsS0_ScyWh9cCMrBRsEnkNzW` | cropped to the dashboard body (removes email bar and sidebar); 3 boxes painted over: the app-icon selector, the "Cost of installs" value and the eCPI value |
+| `marketplace-meta-before.webp` | `1lt4qkg9a8jDyB305eFJjM5UBEpiMYn6x` | 1 box over the app name and app ID |
+| `marketplace-meta-after.webp` | `1rbZcrg4eft__uOB6Q2cPY09FIs8xQYk9` | 1 box over the app name and app ID |
+| `marketplace-appsflyer-before.webp` | `17GfHss49oiKSlY08-P5JkUjGlsyfncNF` | cropped to the dashboard body (removes email bar, sidebar); 1 box over the app-icon selector |
+| `marketplace-appsflyer-events.webp` | `1X8nRa2fHjzLGH0jp8Q36pBTCrmWoWJ8p` | same crop and box |
+| `marketplace-appsflyer-sources.webp` | `1E7rGc1qWNNyxTm3Xqpjg1fWU8t-7uDo3` | same crop and box |
 
 `tests/tracking.test.mjs` fails the build if any page text mentions a client name, a personal email address, or known app/pixel IDs.
 Once more: **re-check each image by eye before launch** — the redactions were verified visually in this session, not by OCR.
@@ -87,7 +97,7 @@ Once more: **re-check each image by eye before launch** — the redactions were 
 3. **Role wording** for both cases.
 4. **Firebase / Adjust / Mixpanel**: say so if there's real experience, with a source.
 5. **Privacy sentence** in the form (`form.privacy`, marked `OWNER REVIEW`) — it says the campaign link that brought the visitor is saved with the request.
-6. **Otasky and Driver**: confirm the image copies with the redactions above are acceptable.
+6. **Otasky and Driver**: confirm the image copies with the redactions above are acceptable. The Google Ads / Facebook Ads impression and click counts in the sources table are the most sensitive visible figures.
 7. Old portfolio PDF naming ("Hisham Sallam") and the Otasky byline ("Saif Sallam").
 
 ## 5. Missing evidence
