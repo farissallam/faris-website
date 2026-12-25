@@ -39,3 +39,11 @@ Production is **blocked** until the owner approves the preview and supplies the 
 
 ## 5. Not included until approved material exists
 Case studies, client names/logos, figures, testimonials. The previous site's versions remain in git history (commit `ec10076`) but were not verified or approved, so they are hidden. Re-adding them needs the owner's explicit approval (see `docs/content-guide.md`).
+
+## Mobile app tracking landing page (`/{en,ar}/mobile-app-tracking/`)
+See `docs/tracking-page-evidence.md` for sources, redactions and the approval list.
+- [ ] Owner approves each item in section 4 of that document (client naming, the "18×" claim, role wording, privacy sentence).
+- [ ] Re-check the seven evidence images by eye for any identifier before launch.
+- [ ] GTM: add triggers for `cta_click`, `whatsapp_click`, `form_start`, `form_error`, `case_study_view`, `evidence_interaction`; keep `generate_lead` as the only conversion.
+- [ ] Submit a real test request: it arrives with the app/tools/country/WhatsApp lines and `campaign_source`; exactly one `generate_lead` fires.
+

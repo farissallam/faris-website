@@ -18,6 +18,8 @@ npm run test:e2e     # real-browser checks (needs Playwright; screenshots in .e2
 - `public/assets/` – avatar, favicons, self-hosted fonts (Inter, Cairo)
 - `docs/` – launch checklist, URL inventory/redirects, content guide
 
+The mobile app tracking landing page (`src/lib/tracking-page.mjs`, copy in `content/tracking.*.mjs`, redacted screenshots in `public/assets/evidence/`) is documented in `docs/tracking-page-evidence.md`.
+
 ## Preview vs production
 Default builds are **preview**: `noindex, nofollow` everywhere, no canonical/hreflang/sitemap/JSON-LD/GTM, `robots.txt` disallows all. The live build needs a verified origin:
 

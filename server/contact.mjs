@@ -11,7 +11,7 @@
  *
  * Success is only reported when the destination accepts the message. Personal data is never logged.
  */
-import { validateInquiry } from "../shared/validate.mjs";
+import { validateInquiry, validateTrackingRequest } from "../shared/validate.mjs";
 
 const MAX_BODY = 20_000;
 const json = (/** @type {number} */ status, /** @type {object} */ body, /** @type {Record<string,string>} */ headers = {}) =>
@@ -48,7 +48,8 @@ export async function handleContact(request, env, opts = {}) {
   // Honeypot: real people never fill it. Answer like a success so bots learn nothing; nothing is delivered.
   if (typeof raw.botcheck === "string" && raw.botcheck.trim() !== "") return json(200, { ok: true });
 
-  const v = validateInquiry(raw);
+  const isTracking = raw.form === "tracking-review";
+  const v = isTracking ? validateTrackingRequest(raw) : validateInquiry(raw);
   if (!v.ok) return json(400, { ok: false, error: "validation", errors: v.errors });
 
   const key = env.WEB3FORMS_ACCESS_KEY;
@@ -56,7 +57,13 @@ export async function handleContact(request, env, opts = {}) {
   if (!key && !hook) return json(503, { ok: false, error: "not_configured" });
 
   const lang = raw.language === "ar" ? "ar" : "en";
-  const { name, email, link, stage, message } = v.value;
+  const value = /** @type {Record<string, any>} */ (v.value);
+  const { name, email, link, stage, message } = value;
+  // What gets delivered. A tracking-review request carries a few extra optional details and the campaign tags.
+  const fields = isTracking
+    ? { form: "tracking-review", app_name: value.app || "-", app_or_website: link || "-", analytics_and_ad_tools: value.tools || "-", country: value.country || "-", whatsapp: value.whatsapp || "-", campaign_source: Object.keys(value.source).length ? JSON.stringify(value.source) : "-" }
+    : { app_or_website: link || "-", product_stage: stage || "-" };
+  const subject = isTracking ? `Free tracking review request: ${name}${value.app ? ` (${value.app})` : ""}` : `New inquiry from the website: ${name}`;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -67,12 +74,11 @@ export async function handleContact(request, env, opts = {}) {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: key,
-          subject: `New inquiry from the website: ${name}`,
+          subject,
           from_name: "Faris Sallam website",
           replyto: email,
           name, email, message,
-          app_or_website: link || "-",
-          product_stage: stage || "-",
+          ...fields,
           language: lang,
         }),
         signal: ctrl.signal,
@@ -84,7 +90,7 @@ export async function handleContact(request, env, opts = {}) {
       const res = await fetchImpl(/** @type {string} */ (hook), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, link, stage, message, language: lang, receivedAt: new Date().toISOString() }),
+        body: JSON.stringify(isTracking ? { form: "tracking-review", name, email, link, message, app: value.app, tools: value.tools, country: value.country, whatsapp: value.whatsapp, source: value.source, language: lang, receivedAt: new Date().toISOString() } : { name, email, link, stage, message, language: lang, receivedAt: new Date().toISOString() }),
         signal: ctrl.signal,
       });
       accepted = res.ok;

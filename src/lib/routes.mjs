@@ -2,10 +2,10 @@
 /** Route table and URL helpers. Every public URL ends with a trailing slash. */
 
 export const LANGS = /** @type {const} */ (["en", "ar"]);
-export const PAGE_KEYS = /** @type {const} */ (["home", "services", "articles", "about", "contact"]);
+export const PAGE_KEYS = /** @type {const} */ (["home", "services", "articles", "about", "contact", "tracking"]);
 
 /** @type {Record<typeof PAGE_KEYS[number], string>} */
-const SLUGS = { home: "", services: "services", articles: "articles", about: "about", contact: "contact" };
+const SLUGS = { home: "", services: "services", articles: "articles", about: "about", contact: "contact", tracking: "mobile-app-tracking" };
 
 /** @param {"en"|"ar"} lang @param {typeof PAGE_KEYS[number]} key */
 export const pagePath = (lang, key) => `/${lang}/${SLUGS[key] ? SLUGS[key] + "/" : ""}`;

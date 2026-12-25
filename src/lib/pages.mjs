@@ -1,6 +1,7 @@
 // @ts-check
 import { esc, inline, plain } from "./html.mjs";
 import { pagePath, articlePath, otherLang, PAGE_KEYS } from "./routes.mjs";
+import { trackingPage } from "./tracking-page.mjs";
 
 /** @typedef {import("./layout.mjs").Ctx} Ctx */
 /** @typedef {import("./layout.mjs").Page} Page */
@@ -50,6 +51,7 @@ export function buildAllPages(ctx) {
     add(articlesIndexPage(ctx, lang), `${lang}/articles/index.html`);
     add(aboutPage(ctx, lang), `${lang}/about/index.html`);
     add(contactPage(ctx, lang), `${lang}/contact/index.html`);
+    add(trackingPage(ctx, lang, { portrait, pairs }), `${lang}/mobile-app-tracking/index.html`);
     add(notFoundPage(ctx, lang), `${lang}/404.html`);
   }
   add(notFoundPage(ctx, "en", "/404.html"), "404.html");
@@ -201,7 +203,7 @@ function servicesPage(/** @type {Ctx} */ ctx, /** @type {"en"|"ar"} */ lang) {
           <div><dt>${esc(s.when.label)}</dt><dd>${esc(s.when.text)}</dd></div>
           <div><dt>${esc(s.review.label)}</dt><dd>${esc(s.review.text)}</dd></div>
           <div><dt>${esc(s.get.label)}</dt><dd>${esc(s.get.text)}</dd></div>
-        </dl>
+        </dl>${s.id === "tracking-attribution" ? `\n        <p><a class="arrow-link" href="${pagePath(lang, "tracking")}">${esc(ctx.langs[lang].pages.tracking.servicesLink)}</a></p>` : ""}
       </article>`,
     )
     .join("\n      ");

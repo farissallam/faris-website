@@ -145,8 +145,8 @@ function renderFooter(ctx, page) {
   const ui = ctx.langs[lang].ui;
   const other = otherLang(lang);
   const switchHref = page.switchHref ?? pagePath(other, "home");
-  const links = /** @type {const} */ (["about", "services", "articles", "contact"])
-    .map((k) => `<li><a href="${pagePath(lang, k)}">${esc(ui.nav[k])}</a></li>`)
+  const links = /** @type {const} */ (["about", "services", "tracking", "articles", "contact"])
+    .map((k) => `<li><a href="${pagePath(lang, k)}">${esc(k === "tracking" ? ctx.langs[lang].pages.tracking.footerLabel : ui.nav[k])}</a></li>`)
     .join("\n        ");
   const social = ctx.config.socials
     .map(

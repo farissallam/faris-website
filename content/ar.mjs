@@ -1,6 +1,8 @@
 // @ts-check
 /** Arabic launch copy (RTL). Edit here; the build validates the structure (see content/schema.mjs). */
 
+import { trackingAr } from "./tracking.ar.mjs";
+
 /** @type {import("./schema.mjs").LangContent} */
 export const ar = {
   lang: "ar",
@@ -36,6 +38,7 @@ export const ar = {
   },
 
   pages: {
+    tracking: trackingAr,
     home: {
       meta: {
         title: "فارس سلام | مستشار نمو وتسويق تطبيقات الجوال",

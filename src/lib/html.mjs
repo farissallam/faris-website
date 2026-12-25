@@ -14,7 +14,7 @@ export function inline(text, lang) {
   return esc(text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label, target) => {
     if (target.startsWith("@")) {
       const key = target.slice(1);
-      if (!["home", "services", "articles", "about", "contact"].includes(key)) throw new Error(`Unknown internal link ${target}`);
+      if (!["home", "services", "articles", "about", "contact", "tracking"].includes(key)) throw new Error(`Unknown internal link ${target}`);
       return `<a href="${pagePath(lang, /** @type {any} */ (key))}">${label}</a>`;
     }
     if (!/^https:\/\//.test(target)) throw new Error(`External links must be https: ${target}`);
