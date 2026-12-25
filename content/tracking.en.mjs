@@ -108,7 +108,7 @@ export const trackingEn = {
           "Ad platforms received app opens and registrations only, never a paid ride. Campaigns could not optimise for the action that earns money.",
           "89% of installs were recorded as organic at handover.",
           "TikTok showed zero conversions: the iOS app read events from the TikTok SDK, which received nothing, while 503 events from AppsFlyer were ignored.",
-          "Revenue in AppsFlyer was about 18 times the real ride revenue, because wallet top-ups and ride requests were also carrying revenue values.",
+          "Revenue in AppsFlyer was far above the real ride revenue, because wallet top-ups and ride requests were also carrying revenue values.",
           "Google Ads had no working iOS goal: the only primary purchase action never fired.",
         ],
         did: [

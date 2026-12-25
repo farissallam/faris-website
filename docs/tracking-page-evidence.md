@@ -20,7 +20,7 @@ Case-study doc: `1T3_BO8W-s5A9z3XXzK_uIhl8EZD7Lv-tqA0I2X_H0xw` (4–17 Dec 2026)
 |---|---|---|
 | Paid share of installs 11% → 55% (2,544 of 4,597 in the last 7 days to 17 Dec) | doc, results section | C |
 | ~89% of installs recorded as organic at handover | doc, audit section | C |
-| AppsFlyer revenue about 18× real ride revenue (no absolute values shown) | doc, audit section (AppsFlyer revenue vs real af_purchase, 8 Nov–3 Dec; amounts are in the source doc only) | C — **needs approval** |
+| AppsFlyer revenue far above real ride revenue (no multiplier or amounts shown) | doc, audit section (AppsFlyer revenue vs real af_purchase, 8 Nov–3 Dec; amounts are in the source doc only) | C |
 | TikTok iOS: 503 AppsFlyer events ignored, 0 from SDK → 70,834 | screenshots `12_TikTok_iOS_503_MMP_events_0_SDK` (`1_DA60Ie1sAyvBRrdW0RFtchahI1f8dkm`) and `06_TikTok_iOS_70834_MMP_events` (`1JqB6OFoR24_GkRo3cVQuCiOlsKWCBTrF`) | B |
 | Paid-ride event live on Meta, Google, TikTok, Snapchat, X (0 → 5) | doc + Meta postback screenshots `01_AppsFlyer_Meta_postbacks_this_partner_only` (`1ASua_n5h-zNLOcSJvA8wWIlCKtUbwuGj`), `…_all_media_sources_with_purchase` (`1kliw4Iz-aP9sRg0_t5rjVV30wpZbpxks`) | B + C |
 | Meta events flat for ~4 weeks, then ~1,000–4,400/day from 6 Dec | `06_Meta_events_flat_for_28_days` (`1N2ma8Jq2VHF-7PW28nr1ocAyXCK1te66`), `03_Meta_events_from_6_Dec` (`1mdafln537HlpweEFVxOac0eS51_B_Key`) | B |
@@ -83,7 +83,7 @@ Once more: **re-check each image by eye before launch** — the redactions were 
 ## 4. Approvals needed before this goes public
 
 1. **Client names**: both cases are anonymised. To name a client, get written approval, then change the `tag`/`h3` in `content/tracking.*.mjs` (no toggle).
-2. **"About 18× overstated revenue"** — confirm the client is fine with this being public (no amounts are shown).
+2. ~~"About 18× overstated revenue"~~ — removed from the page to avoid needing approval; the page now says only "far above" with no figures.
 3. **Role wording** for both cases.
 4. **Firebase / Adjust / Mixpanel**: say so if there's real experience, with a source.
 5. **Privacy sentence** in the form (`form.privacy`, marked `OWNER REVIEW`) — it says the campaign link that brought the visitor is saved with the request.
