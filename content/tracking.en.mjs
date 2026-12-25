@@ -201,6 +201,36 @@ export const trackingEn = {
         ],
         evidence: [
           {
+            id: "meta-events",
+            h4: "Meta: events arriving from AppsFlyer",
+            before: {
+              image: "marketplace-meta-before",
+              alt: "Meta Events Manager for the app, 9 to 14 November 2026. Purchase, complete registration and app activation from the measurement partner all show zero events and no recent activity.",
+              caption: "Before (9–14 November): zero events from the measurement partner for purchase, registration and app activation.",
+            },
+            after: {
+              image: "marketplace-meta-after",
+              alt: "Meta Events Manager for the app, 23 November to 6 December 2026. The measurement partner has delivered 52 app activation, 3 purchase and 1 complete registration events, and 211 app installs.",
+              caption: "After (23 November–6 December): 52 app activation, 3 purchase and 1 registration events from AppsFlyer, plus 211 installs.",
+            },
+            note: "Different date windows, and very small volumes. The last events arrived 9 to 13 days before this capture, as no campaign was driving them yet. It shows the connection works, not campaign results.",
+          },
+          {
+            id: "af-events",
+            h4: "AppsFlyer: in-app events and sources appearing",
+            before: {
+              image: "marketplace-appsflyer-before",
+              alt: "AppsFlyer dashboard for 7 to 13 November 2026. The assisted installs per media source panel says no results found, and the top events panel shows an error instead of data.",
+              caption: "Before (7–13 November): no installs by source, and the top-events panel returns an error instead of events.",
+            },
+            after: {
+              image: "marketplace-appsflyer-events",
+              alt: "AppsFlyer dashboard for 7 November to 6 December 2026. Installs per media source list organic, Google Ads and Facebook Ads, and the top events panel lists in-app events such as tasks browsed, task viewed and offer viewed with counts.",
+              caption: "After (7 November–6 December): installs split by source, and the in-app events from the taxonomy arriving with counts.",
+            },
+            note: "The window is longer after than before, and the events include test traffic. It shows the event mapping is live, not how well the app performs.",
+          },
+          {
             id: "appsflyer-live",
             h4: "AppsFlyer attributing installs",
             single: {
@@ -210,6 +240,16 @@ export const trackingEn = {
             },
             note: "Early evidence only: it shows installs are being attributed, not purchase or subscription results. Cost figures are hidden.",
           },
+          {
+            id: "af-sources",
+            h4: "AppsFlyer: installs by source",
+            single: {
+              image: "marketplace-appsflyer-sources",
+              alt: "AppsFlyer table for 30 November to 6 December 2026 listing media sources: organic with 48 installs, Google Ads with 14 and Facebook Ads with 2, 64 in total, alongside impressions, clicks and click-through rate.",
+              caption: "Last 7 days to 6 December 2026: 48 organic, 14 from Google Ads and 2 from Facebook Ads (64 installs).",
+            },
+            note: "Impressions and clicks come from the ad networks. Spend and cost columns are not shown.",
+          },
         ],
         results: [
           { value: "40+", label: "Events defined in one taxonomy, prioritised for developers" },
@@ -218,6 +258,7 @@ export const trackingEn = {
         ],
         open: [
           "When I captured this, in-app purchase and subscription events reaching the ad platforms were not yet confirmed. I don’t claim revenue results here.",
+          "Meta has received only small volumes of events from AppsFlyer so far, so optimising campaigns on purchase events is untested.",
           "The page covers the first weeks. It is a foundation case study, not a performance one.",
         ],
         role: "Performance marketing and app growth specialist, part-time and remote. I designed the audit, taxonomy and measurement-partner choice and built the landing-page tracking. App changes were made with the client’s developers.",
