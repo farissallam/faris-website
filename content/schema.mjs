@@ -69,6 +69,7 @@
  * @property {{ meta: Meta, h1: string, intro: string, cardCta: string }} articlesIndex
  * @property {{ meta: Meta, h1: string, lead: string, sections: { h2: string, text: string }[], secondaryLink: string }} about
  * @property {ContactPage} contact
+ * @property {any} tracking   landing page copy, see content/tracking.en.mjs (structure must match across languages)
  */
 
 /**
@@ -95,7 +96,7 @@
  * @property {{ label: string, url: string }[]} furtherReading
  */
 
-const ROUTES = ["home", "services", "articles", "about", "contact"];
+const ROUTES = ["home", "services", "articles", "about", "contact"]; // nav items only; "tracking" is a landing page linked from the footer and services
 
 /**
  * @param {Record<Lang, LangContent>} langs
@@ -126,6 +127,22 @@ export function validateContent(langs, articles) {
       if (!m) continue;
       if (m.description && m.description.length > 200) problems.push(`${lang}.pages.${key}.meta.description is ${m.description.length} chars (aim for <=170)`);
     }
+  }
+
+  // Tracking landing page: same structure in both languages, every evidence image id known, case ids paired.
+  const shape = (/** @type {any} */ o) =>
+    Array.isArray(o) ? `[${o.length}${o[0] && typeof o[0] === "object" ? shape(o[0]) : ""}]` : o && typeof o === "object" ? `{${Object.keys(o).sort().map((k) => k + shape(o[k])).join(",")}}` : "";
+  const te = langs.en?.pages.tracking, ta = langs.ar?.pages.tracking;
+  if (te && ta) {
+    const strip = (/** @type {any} */ t) => ({ ...t, proof: { ...t.proof, cases: t.proof.cases.map((/** @type {any} */ c) => ({ ...c, found: c.found.length, did: c.did.length, open: c.open.length, results: c.results.length, evidence: c.evidence.map((/** @type {any} */ e) => Object.keys(e).sort().join()) })) } });
+    // list lengths differ legitimately only where noted; everything else must match structurally
+    const a = shape(strip(te)), b = shape(strip(ta));
+    if (a !== b) problems.push("tracking page: English and Arabic copy have different structures");
+    for (const [i, c] of te.proof.cases.entries()) {
+      if (c.id !== ta.proof.cases[i]?.id) problems.push(`tracking.proof.cases[${i}] ids differ between languages`);
+      if (c.found.length !== ta.proof.cases[i].found.length || c.did.length !== ta.proof.cases[i].did.length || c.results.length !== ta.proof.cases[i].results.length) problems.push(`tracking case ${c.id}: lists differ in length between languages`);
+    }
+    if (te.faq.items.length !== ta.faq.items.length) problems.push("tracking.faq: different number of questions between languages");
   }
 
   // Services anchors must be paired by id across languages (home cards link to them)

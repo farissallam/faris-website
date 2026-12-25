@@ -1,6 +1,8 @@
 // @ts-check
 /** English launch copy. Edit here; the build validates the structure (see content/schema.mjs). */
 
+import { trackingEn } from "./tracking.en.mjs";
+
 /** @type {import("./schema.mjs").LangContent} */
 export const en = {
   lang: "en",
@@ -36,6 +38,7 @@ export const en = {
   },
 
   pages: {
+    tracking: trackingEn,
     home: {
       meta: {
         title: "Faris Sallam | Independent Mobile App Growth Consultant",
