@@ -142,7 +142,9 @@ export function validateContent(langs, articles) {
       if (c.id !== ta.proof.cases[i]?.id) problems.push(`tracking.proof.cases[${i}] ids differ between languages`);
       if (c.found.length !== ta.proof.cases[i].found.length || c.did.length !== ta.proof.cases[i].did.length || c.results.length !== ta.proof.cases[i].results.length) problems.push(`tracking case ${c.id}: lists differ in length between languages`);
     }
-    if (te.faq.items.length !== ta.faq.items.length) problems.push("tracking.faq: different number of questions between languages");
+    if (te.faq.items.length !== ta.faq.items.length || te.faq.extra.length !== ta.faq.extra.length) problems.push("tracking.faq: different number of questions between languages");
+    if (te.faq.items.length > 6) problems.push("tracking.faq: keep the default list to about five objections; put the rest under faq.extra");
+    if (te.form.challenges.length !== te.form.challengeValues.length || ta.form.challenges.length !== ta.form.challengeValues.length) problems.push("tracking.form: challenge labels and values must pair up");
   }
 
   // Services anchors must be paired by id across languages (home cards link to them)

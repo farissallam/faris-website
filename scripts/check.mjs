@@ -60,7 +60,7 @@ const dist = build({ SITE_ENV: "production", SITE_ORIGIN: PLACEHOLDER });
 const files = htmlFiles(dist);
 const titles = new Map(), descs = new Map();
 
-const PAIRED = ["", "services/", "articles/", "about/", "contact/", "mobile-app-tracking/"];
+const PAIRED = ["", "services/", "articles/", "about/", "contact/", "mobile-app-tracking/", "mobile-app-tracking/ride-hailing-kuwait/", "mobile-app-tracking/services-marketplace-australia/"];
 const ARTICLES = [["en", "mobile-app-marketing-strategy"], ["ar", "increase-app-downloads"]];
 const publicPages = [
   ...PAIRED.flatMap((p) => ["en", "ar"].map((l) => `/${l}/${p}index.html`)),

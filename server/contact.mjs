@@ -11,7 +11,7 @@
  *
  * Success is only reported when the destination accepts the message. Personal data is never logged.
  */
-import { validateInquiry, validateTrackingRequest } from "../shared/validate.mjs";
+import { validateInquiry, validateTrackingRequest, CHALLENGES } from "../shared/validate.mjs";
 
 const MAX_BODY = 20_000;
 const json = (/** @type {number} */ status, /** @type {object} */ body, /** @type {Record<string,string>} */ headers = {}) =>
@@ -61,7 +61,7 @@ export async function handleContact(request, env, opts = {}) {
   const { name, email, link, stage, message } = value;
   // What gets delivered. A tracking-review request carries a few extra optional details and the campaign tags.
   const fields = isTracking
-    ? { form: "tracking-review", app_name: value.app || "-", app_or_website: link || "-", analytics_and_ad_tools: value.tools || "-", country: value.country || "-", whatsapp: value.whatsapp || "-", campaign_source: Object.keys(value.source).length ? JSON.stringify(value.source) : "-" }
+    ? { form: "tracking-review", app_name: value.app || "-", app_or_website: link || "-", analytics_and_ad_tools: value.tools || "-", country: value.country || "-", whatsapp: value.whatsapp || "-", main_challenge: value.challenge ? /** @type {Record<string,string>} */ (CHALLENGES)[value.challenge] : "-", campaign_source: Object.keys(value.source).length ? JSON.stringify(value.source) : "-" }
     : { app_or_website: link || "-", product_stage: stage || "-" };
   const subject = isTracking ? `Free tracking review request: ${name}${value.app ? ` (${value.app})` : ""}` : `New inquiry from the website: ${name}`;
   const ctrl = new AbortController();
@@ -77,7 +77,7 @@ export async function handleContact(request, env, opts = {}) {
           subject,
           from_name: "Faris Sallam website",
           replyto: email,
-          name, email, message,
+          name, email, message: message || "-",
           ...fields,
           language: lang,
         }),
@@ -90,7 +90,7 @@ export async function handleContact(request, env, opts = {}) {
       const res = await fetchImpl(/** @type {string} */ (hook), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(isTracking ? { form: "tracking-review", name, email, link, message, app: value.app, tools: value.tools, country: value.country, whatsapp: value.whatsapp, source: value.source, language: lang, receivedAt: new Date().toISOString() } : { name, email, link, stage, message, language: lang, receivedAt: new Date().toISOString() }),
+        body: JSON.stringify(isTracking ? { form: "tracking-review", name, email, link, message, challenge: value.challenge, app: value.app, tools: value.tools, country: value.country, whatsapp: value.whatsapp, source: value.source, language: lang, receivedAt: new Date().toISOString() } : { name, email, link, stage, message, language: lang, receivedAt: new Date().toISOString() }),
         signal: ctrl.signal,
       });
       accepted = res.ok;

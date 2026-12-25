@@ -15,7 +15,7 @@ import { langs, articles } from "../content/index.mjs";
 import { buildAllPages } from "../src/lib/pages.mjs";
 import { renderDocument } from "../src/lib/layout.mjs";
 import { sitemapXml, robotsTxt } from "../src/lib/seo.mjs";
-import { pagePath, articlePath, PAGE_KEYS } from "../src/lib/routes.mjs";
+import { pagePath, articlePath, PAGE_KEYS, CASE_IDS, casePath } from "../src/lib/routes.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -73,6 +73,8 @@ if (config.isProduction && config.origin) {
       ],
     });
   }
+  // Full case studies sit under the tracking landing page and exist in both languages.
+  for (const id of CASE_IDS) for (const l of /** @type {const} */ (["en", "ar"])) entries.push({ path: casePath(l, id), alternates: [{ lang: "en", path: casePath("en", id) }, { lang: "ar", path: casePath("ar", id) }] });
   // Articles have no equivalent in the other language: no alternates.
   for (const a of articles) entries.push({ path: articlePath(a.lang, a.slug) });
   writeFileSync(join(dist, "sitemap.xml"), sitemapXml(config.origin, entries));

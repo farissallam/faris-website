@@ -105,28 +105,58 @@ Once more: **re-check each image by eye before launch** — the redactions were 
 - A tracking story for Clean Basket (screens only, no narrative).
 - Subscription / refund / LTV examples; Firebase, Mixpanel, Adjust work.
 - Client testimonials; permission to name clients.
-- A booking link (the page uses the form + WhatsApp only).
+- A booking link (`BOOKING_URL` is empty: the success state falls back to WhatsApp). No booking-confirmation mechanism exists, so `meeting_booked` is not tracked.
+- A professional photograph for the About section / hero.
 
 ## 6. Analytics events (GTM / dataLayer)
 
-All events carry `page_type`, `service_name`, `page_language` and any `utm_*` present; **never** a name, email, phone, message, app name or link.
+All events on the landing page and the case-study pages carry `page_type` (`tracking_landing` / `tracking_case_study`), `service_name`,
+`page_language`, `page_variant` (`base`) and any `utm_*` present, plus `funnel_stage` (`awareness`, `consideration`, `conversion`).
+**Never** a name, email, phone, message, app name or link. (The general contact form keeps its original payloads, without `funnel_stage`.)
 
 | Event | When |
 |---|---|
-| `landing_view` | page load (`lead_source` = utm_source, referring host or `direct`) |
-| `cta_click` | a `data-cta` button (`cta_location`, `cta_text`) |
-| `whatsapp_click` | a WhatsApp link (`cta_location`) — not counted as a lead |
-| `case_study_view` | a case study is 30% in view (`case_study_name`) |
-| `evidence_interaction` | a screenshot is opened (`case_study_name`, `evidence_id`) |
-| `form_start` / `form_error` (`error_fields`: field names only) / `form_submit` (client-side valid) | form interaction |
-| `generate_lead` | **only after the destination accepted the request** (`form_id: tracking-review`, `conversion_type: free_tracking_review`, `lead_source`) |
+| `landing_view` | landing page load (`lead_source` = utm_source, referring host or `direct`) |
+| `engaged_visit` | 20 s on the page while visible, or scrolled past 50% (once) |
+| `cta_click` | any `data-cta` button (`cta_location`: `header`, `hero_primary`, `hero_secondary`, `after_pain_points`, `free_review_section`, `sample_review`, `after_case_study_kuwait`, `after_case_study_australia`, `case_top_kuwait`, `case_top_australia`, `sticky_mobile`; `cta_text`) |
+| `sample_review_view` | the sample review is opened |
+| `case_study_view` | a summary is 30% in view on the landing page, or a full case-study page loads (`case_study_name`) |
+| `case_study_expand` | the "dates, tools and limits" disclosure of a summary is opened |
+| `case_study_open` | a "View the full case study" link is clicked |
+| `evidence_interaction` | a screenshot is enlarged, or Before/After is switched (`interaction`: `enlarge`, `show_before`, `show_after`; `evidence_id`) |
+| `faq_expand` | "More questions" is opened |
+| `form_view` | the form is 25% in view (once) |
+| `form_start` / `form_error` (`error_fields`: field names only) / `form_submit` (client-side valid, not a honeypot hit) | form interaction |
+| `generate_lead` | **only after the destination accepted the request**; once per request; never for invalid, failed or honeypot submissions (`form_id: tracking-review`, `conversion_type: free_tracking_review`, `lead_source`, `cta_location: final_form`) |
+| `whatsapp_click` | a WhatsApp link (`cta_location`: `hero`, `sticky_mobile`, `final_form`, `thank_you`, `case_bottom`) — not a conversation |
+| `booking_click` | the booking link in the success state (only rendered when `BOOKING_URL` is set) — not a meeting |
+| `meeting_booked` | **not implemented**: there is no booking system with a confirmation callback yet |
 
-GTM: create triggers for the new event names; mark only `generate_lead` as the conversion. The existing contact form keeps
-`generate_lead {form_id: "contact", page_language}` unchanged. The campaign tags are kept in `sessionStorage` (`fs-src`).
+GTM: create triggers for the new event names; mark only `generate_lead` as the conversion. The campaign tags are kept in
+`sessionStorage` (`fs-src`) so they survive the move between the landing page, the case-study pages and the form.
 
-## 7. Form delivery
+Future experiments (not running): the `<main>` element carries `data-variant="base"`, which is sent as `page_variant`. A variant
+build can set another value without touching the tracking code. Candidate tests: headline, lead magnet name, short vs
+progressive form, form-first vs WhatsApp-first, commercial vs technical proof, avatar vs photograph.
 
-`POST /api/contact` with `form: "tracking-review"` (validated by `validateTrackingRequest`): required name, email, concern;
-optional app, link, tools, country, WhatsApp. Honeypot `botcheck`. Delivery = same env as the contact form
-(`WEB3FORMS_ACCESS_KEY` or `CONTACT_WEBHOOK_URL`); on Web3Forms the subject is "Free tracking review request: <name> (<app>)" and
-the campaign tags arrive in `campaign_source`. Without a key the preview says delivery isn't configured and **never** shows success.
+## 7. Page structure and form delivery
+
+Landing page: hero → proof strip (0→5 and 144 from the Kuwait project, 40+ from the Australian project) → four problems →
+free review with an illustrative sample (booking app with a 200 SAR booking split in four; labelled "not a real client") →
+two case summaries → how it works → about → five FAQs (+ "More questions") → short form → in-page success state.
+The full case studies (`/<lang>/mobile-app-tracking/<case-id>/`) keep every screenshot, the investigation, results and open items.
+Old evidence anchors (`#<case-id>-<evidence-id>`) are forwarded to the full page by script.
+
+The 11% → 55% install share and the TikTok 503 → 70,834 comparison are **only** on the full case-study page, with their context
+(the TikTok number compares an ignored AppsFlyer source with the corrected source; it is not a sales comparison).
+
+No professional photograph of the owner exists in the repository or the checked portfolio assets, so the page keeps the illustrated
+avatar (small, in the About section). Add an approved photo before testing avatar vs photo.
+
+`POST /api/contact` (or a direct browser post to Web3Forms when the key is a UUID) with `form: "tracking-review"` (validated by
+`validateTrackingRequest`): required first name, app/website link and email; optional main challenge (a fixed list), app name,
+country, WhatsApp, tools and details. Honeypot `botcheck`. Delivery = same env as the contact form (`WEB3FORMS_ACCESS_KEY` or
+`CONTACT_WEBHOOK_URL`); on Web3Forms the subject is "Free tracking review request: <name> (<app>)", the English label of the
+challenge arrives in `main_challenge` and the campaign tags in `campaign_source`. Without a key the preview says delivery isn't
+configured and **never** shows success. The success state offers "Book my free call" only when `BOOKING_URL` is set; otherwise it
+offers WhatsApp and says a reply will follow.
