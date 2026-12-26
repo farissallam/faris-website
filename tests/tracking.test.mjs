@@ -299,3 +299,24 @@ test("tracking page is linked from the footer and the services page, and is part
     assert.ok(readFileSync(join(root, "dist", lang, "services", "index.html"), "utf8").includes(`href="/${lang}/mobile-app-tracking/"`));
   }
 });
+
+test("case studies: compact landing card (results, problem, fix, one proof image, link with screenshot count) and a full page with at-a-glance, jump links and one mid-page prompt", () => {
+  for (const lang of ["en", "ar"]) {
+    const t = langs[lang].pages.tracking;
+    const h = html(lang);
+    for (const k of t.proof.cases) {
+      const card = h.slice(h.indexOf(`id="${k.id}"`), h.indexOf("</article>", h.indexOf(`id="${k.id}"`)));
+      assert.equal((card.match(/data-lb/g) || []).length, 1, "one proof image per card");
+      assert.ok(card.includes(`data-case-open="${k.id}"`) && card.includes('class="shots-count"') && card.includes("data-cta=\"after_case_study_"));
+      const page = readFileSync(join(root, "dist", lang, "mobile-app-tracking", k.id, "index.html"), "utf8");
+      const g = page.slice(page.indexOf('class="glance'), page.indexOf("</section>", page.indexOf('class="glance')));
+      assert.equal((g.match(/<dt>/g) || []).length, 3, "problem, what I did, result");
+      assert.ok(g.includes(k.summary.caveat), "the limitation is stated up front, not only at the bottom");
+      const jumps = [...g.matchAll(/<a href="#([^"]+)">/g)].map((m) => m[1]);
+      assert.equal(jumps.length, 5);
+      for (const j of jumps) assert.ok(page.includes(`id="${j}"`), `${lang}/${k.id}: jump target ${j} exists`);
+      assert.equal((page.match(/data-cta="case_mid_/g) || []).length, 1, "one mid-page prompt");
+      assert.ok(page.includes("11% → 55%") || page.includes("40+"), "numbers and context stay on the full page");
+    }
+  }
+});
