@@ -34,6 +34,7 @@ const NAV_KEYS = /** @type {const} */ (["home", "services", "articles", "about",
  * @property {string} body
  * @property {string} [headExtra]
  * @property {string} [bodyClass]
+ * @property {string} [themeColor] browser UI colour (defaults to the site navy)
  * @property {"site"|"entry"} [kind]
  */
 
@@ -86,7 +87,7 @@ export function renderDocument(ctx, page) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${seo}
-<meta name="theme-color" content="#091A3E">
+<meta name="theme-color" content="${page.themeColor ?? "#091A3E"}">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">

@@ -103,17 +103,24 @@ test("page exists in both languages with the right metadata, direction and one H
     assert.ok(h.includes('href="#review"') && h.includes('id="review"'));
     assert.ok(t[lang].meta.description.length <= 170, `${lang} description length ${t[lang].meta.description.length}`);
   }
-  assert.ok(html("en").includes("Do you know which ads bring you paying customers?"));
+  const hero = langs.en.pages.tracking.hero;
+  assert.ok(html("en").includes(`<span class="h1-lead">${hero.h1Lead}</span> <span class="h1-key">${hero.h1Key}</span>`), "two-tier headline: the key phrase is its own emphasised span");
+  assert.equal(hero.h1Lead + " " + hero.h1Key, "Which ads bring you paying customers?");
 });
 
 test("hero: primary CTA, risk-reduction microcopy and the evidence link come before the first proof section", () => {
   for (const lang of ["en", "ar"]) {
     const h = html(lang);
-    const start = h.indexOf('<header class="page-head');
+    const start = h.indexOf('<header class="t-hero"');
     const hero = h.slice(start, h.indexOf("</header>", start));
     assert.ok(hero.includes('data-cta="hero_primary"') && hero.includes('data-cta="hero_secondary"') && hero.includes('data-whatsapp="hero"'));
     assert.equal((hero.match(/<li>/g) || []).length, 3, "three reassurance lines");
     assert.ok(hero.indexOf('data-cta="hero_primary"') < hero.indexOf('class="micro"'));
+    assert.equal((hero.match(/data-cta="hero_primary"/g) || []).length, 1, "exactly one primary CTA in the hero");
+    const t = langs[lang].pages.tracking;
+    assert.ok(!hero.includes(t.proofStrip.platforms.text), "platform list is not in the hero");
+    assert.ok(h.slice(h.indexOf('class="band-soft proof-strip"')).includes(t.proofStrip.platforms.text), "platform list lives in the credibility strip");
+    assert.ok(t.hero.lede.split(/\s+/).length <= 35, "short supporting copy");
   }
 });
 
@@ -137,16 +144,42 @@ test("pain points and business impact are one section with four problems", () =>
   }
 });
 
-test("free review: deliverables, an illustrative sample (clearly labelled) and the no-access promise", () => {
+test("free review: three short rows, a prominent preliminary-review note, an illustrative sample and the CTA right after the offer", () => {
   for (const lang of ["en", "ar"]) {
     const h = html(lang);
+    const t = langs[lang].pages.tracking.review;
     const rev = h.slice(h.indexOf('id="free-review"'), h.indexOf("</section>", h.indexOf('id="free-review"')));
-    assert.ok(rev.includes("data-sample") && rev.includes('class="sample-doc"') && rev.includes(langs[lang].pages.tracking.review.sample.label));
+    assert.equal((rev.match(/<ol class="review-rows">(?:<li><div><h3>[^<]+<\/h3><p>[^<]+<\/p><\/div><\/li>){3}<\/ol>/g) || []).length, 1, `${lang}: exactly three rows, one supporting line each`);
+    assert.ok(rev.includes('class="review-note"') && rev.includes(`<strong>${t.note.strong}</strong>`) && rev.includes(t.note.text.slice(0, 20)));
+    assert.ok(rev.indexOf('class="review-note"') < rev.indexOf('data-cta="free_review_section"') && rev.indexOf('data-cta="free_review_section"') < rev.indexOf("data-sample"), "CTA directly after the offer, sample folded below");
+    assert.ok(rev.includes("data-sample") && rev.includes('class="sample-doc"') && rev.includes(t.sample.label));
     assert.ok(rev.includes("200") && rev.includes("50"), "booking example numbers");
-    assert.ok(rev.includes('data-cta="sample_review"') && rev.includes('data-cta="free_review_section"'));
-    assert.equal((rev.match(/<ul class="ticks">\s*<li>/g) || []).length, 1);
+    assert.ok(rev.includes('data-cta="sample_review"'));
+    assert.ok(!/<ul class="ticks">/.test(rev), "the long bullet list is gone");
+    for (const i of t.items) assert.ok(i.text.split(/\s+/).length <= 14, `${lang}: supporting line stays short`);
+    assert.doesNotMatch(rev, /guarantee|confirmed (?:fault|bug|issue)s? (?:in|found)/i);
   }
 });
+
+function lum(hex) { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+
+test("brand system: light palette scoped to the tracking pages, text and CTA pairs meet WCAG AA", () => {
+  const css = readFileSync(join(root, "src", "client", "styles.css"), "utf8");
+  const tok = Object.fromEntries([...css.slice(css.indexOf(".page-tracking {")).matchAll(/--t-([a-z-]+): (#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
+  for (const k of ["soft", "mint", "ink", "muted", "green", "green-d", "line"]) assert.ok(tok[k], `token --t-${k}`);
+  for (const [fg, bg] of [["ink", "#FFFFFF"], ["muted", "#FFFFFF"], ["muted", tok.soft], ["green", "#FFFFFF"], ["green", tok.soft], ["green-d", tok.mint], ["green", tok.mint]]) {
+    const f = tok[fg], b = bg.startsWith("#") ? bg : tok[bg];
+    assert.ok(ratio(f, b) >= 4.5, `${fg} (${f}) on ${b} = ${ratio(f, b).toFixed(2)}`);
+  }
+  assert.ok(ratio("#FFFFFF", tok.green) >= 4.5, "white label on the emerald CTA");
+  assert.match(css, /\.page-tracking \.site-header \{ background: rgba\(255, 255, 255/, "header is light on tracking pages");
+  assert.doesNotMatch(css.slice(css.indexOf(".page-tracking {")), /background: var\(--navy\)/, "no navy surfaces in the tracking block");
+  for (const lang of ["en", "ar"]) assert.ok(html(lang).includes('<meta name="theme-color" content="#FFFFFF">'));
+  const other = readFileSync(join(root, "dist", "en", "about", "index.html"), "utf8");
+  assert.ok(!other.includes("page-tracking") && other.includes('content="#091A3E"'), "other pages keep the site design");
+});
+
 
 test("case studies: compact summaries on the landing page, full pages for each project, old anchors kept", () => {
   for (const lang of ["en", "ar"]) {
