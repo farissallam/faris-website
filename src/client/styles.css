@@ -565,9 +565,17 @@ html[lang="ar"] .page-tracking .glance-h { letter-spacing: 0; text-transform: no
 .faq { display: grid; margin-top: 1rem; }
 .faq details { background: transparent; border: 0; border-bottom: 1px solid var(--t-line); border-radius: 0; padding: 0; }
 .faq details:first-child { border-top: 1px solid var(--t-line); }
-.faq summary { cursor: pointer; padding: .95rem 0; font-weight: 700; line-height: 1.4; min-height: 2.75rem; color: var(--t-ink); }
+.faq summary { position: relative; list-style: none; cursor: pointer; padding-block: .95rem; padding-inline: 0 2.25rem; font-weight: 700; line-height: 1.4; min-height: 2.75rem; color: var(--t-ink); }
 .faq summary:focus-visible, .case-more summary:focus-visible, .more-fields summary:focus-visible { outline: 3px solid var(--t-green-d); outline-offset: 2px; }
-.faq details p { padding-bottom: 1.1rem; color: var(--t-muted); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; inset-inline-end: .1rem; top: .55rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--t-mint); color: var(--t-green-d); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.faq details[open] > summary::after { content: "−"; background: var(--t-green); color: #fff; }
+.faq details p { padding-bottom: 1.1rem; padding-inline-end: 2.25rem; color: var(--t-muted); }
+.faq-group { margin-top: 1.5rem; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--t-green-d); }
+html[lang="ar"] .faq-group { letter-spacing: 0; text-transform: none; font-size: .95rem; }
+.faq-group + .faq { margin-top: .4rem; }
+.faq-still { margin-top: 1.75rem; color: var(--t-muted); }
+.faq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; margin-top: .9rem; }
 .faq-more { margin-top: 1rem; }
 .faq-more > summary { cursor: pointer; font-weight: 700; color: var(--t-green-d); padding-block: .5rem; min-height: 2.75rem; }
 .faq-more[open] > summary { margin-bottom: -.5rem; }

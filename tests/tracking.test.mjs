@@ -216,7 +216,11 @@ test("FAQ: five default objections, the rest behind one disclosure, structured d
     const sec = h.slice(h.indexOf('id="faq"'), h.indexOf("</section>", h.indexOf('id="faq"')));
     const [defaults, more] = sec.split('<details class="faq-more"');
     assert.equal((defaults.match(/<details>/g) || []).length, 5);
-    assert.equal((more.match(/<details>/g) || []).length, t.faq.extra.length);
+    const extraN = t.faq.groups.reduce((n, g) => n + g.items.length, 0);
+    assert.equal((more.match(/<details>/g) || []).length, extraN);
+    assert.equal((more.match(/<h3 class="faq-group">/g) || []).length, t.faq.groups.length, "extra questions are grouped under headings");
+    assert.ok(t.faq.items.every((i) => i.a.split(/\s+/).length <= 45), `${lang}: default answers stay short`);
+    assert.ok(sec.includes('data-cta="faq_end"') && sec.includes('data-whatsapp="faq_end"'), "closing prompt after the questions");
   }
 });
 

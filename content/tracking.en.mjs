@@ -437,56 +437,75 @@ export const trackingEn = {
         "a": "No. The review works from your app and a short conversation. If confirming something needs data, I explain what I need and keep access minimal, read-only where possible."
       },
       {
+        "q": "What exactly will I receive from the free review?",
+        "a": "Three measurement risks specific to your app, the conversion events to validate first, possible revenue gaps, questions for your developers and recommended next steps. It isn’t a full audit."
+      },
+      {
         "q": "We already use Firebase or AppsFlyer. Why would we need a review?",
-        "a": "An installed SDK isn’t the same as correct data. Events can fire twice, carry wrong values or be missing for part of the journey, and the gaps are often in what was never specified, such as refunds, renewals and split payments. The review checks what is actually being recorded."
+        "a": "An installed SDK isn’t the same as correct data. Events can fire twice, carry wrong values or be missing, often where nothing was specified, like refunds, renewals and split payments. The review checks what is actually recorded."
       },
       {
         "q": "Can you work with our existing developers?",
-        "a": "Yes, that’s how I work. I don’t replace your developers: I write the measurement plan, event names, parameters and test cases, review what has been built and validate the result against your backend. App changes are made by your team or software partner, and I coordinate with them. iOS and Android are both covered."
-      },
-      {
-        "q": "What exactly will I receive from the free review?",
-        "a": "Three measurement risks specific to your app, the conversion events to validate first, possible revenue tracking gaps, questions for your developers and recommended next steps. It is not a full audit."
+        "a": "Yes, that’s how I work. I write the measurement plan, event names and test cases, review what’s built and validate it against your backend. Your team or software partner makes app changes, and I coordinate. iOS and Android are both covered."
       },
       {
         "q": "What happens if our tracking needs fixing?",
         "a": "We agree a scope first. A deeper audit and any implementation are paid and priced in advance, and you decide each step. If your tracking is fine, I’ll tell you."
       }
     ],
-    "extra": [
+    "groups": [
       {
-        "q": "Our campaigns perform well. Why review tracking?",
-        "a": "Good reported performance can still rest on a partial picture. Checking before you scale is cheaper than finding a gap afterwards."
+        "h": "Is a review worth it?",
+        "items": [
+          {
+            "q": "Our campaigns perform well. Why review tracking?",
+            "a": "Good reported performance can still rest on a partial picture. Checking before you scale is cheaper than finding a gap afterwards."
+          },
+          {
+            "q": "Why do ad platforms report different numbers?",
+            "a": "Each uses its own attribution windows, models and privacy limits, such as iOS consent and SKAdNetwork, so some difference is normal. I look for differences that can’t be explained that way."
+          },
+          {
+            "q": "What if our tracking is already correct?",
+            "a": "Then I’ll tell you. A review that finds nothing is still useful: you’ll know which numbers you can rely on."
+          }
+        ]
       },
       {
-        "q": "Why do ad platforms report different numbers?",
-        "a": "Each uses its own attribution windows, models and privacy limits, such as iOS consent and SKAdNetwork, so some difference is normal. I look for differences that can’t be explained that way."
+        "h": "Tools and revenue",
+        "items": [
+          {
+            "q": "Do you need our source code?",
+            "a": "Not for the free review. For implementation I normally work with a developer on your side rather than needing full repository access."
+          },
+          {
+            "q": "Do we need AppsFlyer or Adjust?",
+            "a": "Not necessarily. It depends on how many channels you run and whether you need unified attribution. My published work uses AppsFlyer. If you use Adjust, Firebase or Mixpanel, tell me and I’ll say honestly whether I’m the right fit."
+          },
+          {
+            "q": "Can you help with subscriptions and revenue accuracy?",
+            "a": "Yes, revenue correctness is a core part of the work. My published example is correcting ride revenue. Subscription, trial and split-payment setups are scoped to your app."
+          }
+        ]
       },
       {
-        "q": "Do you need our source code?",
-        "a": "Not for the free review. For implementation I normally work with a developer on your side rather than needing full repository access."
-      },
-      {
-        "q": "Do we need AppsFlyer or Adjust?",
-        "a": "Not necessarily. It depends on how many channels you run and whether you need unified attribution. My published work uses AppsFlyer. If you use Adjust, Firebase or Mixpanel, tell me and I’ll say honestly whether I’m the right fit."
-      },
-      {
-        "q": "Can you help with subscriptions and revenue accuracy?",
-        "a": "Yes, revenue correctness is a core part of the work. My published example is correcting ride revenue. Subscription, trial and split-payment setups are scoped to your app."
-      },
-      {
-        "q": "How long does implementation take?",
-        "a": "It depends on app complexity and how fast your developers can release. I give an estimate after the audit, not before. For reference, the ride-hailing measurement rebuild was configured in the first week; app-side fixes depend on release cycles."
-      },
-      {
-        "q": "Can you monitor tracking after it’s fixed?",
-        "a": "Yes. A monthly service checks event health, reconciles revenue and validates tracking after each release."
-      },
-      {
-        "q": "What if our tracking is already correct?",
-        "a": "Then I’ll tell you. A review that finds nothing is still useful: you’ll know which numbers you can rely on."
+        "h": "Scope and timing",
+        "items": [
+          {
+            "q": "How long does implementation take?",
+            "a": "It depends on app complexity and how fast your developers can release. I give an estimate after the audit, not before. For reference, the ride-hailing measurement rebuild was configured in the first week; app-side fixes depend on release cycles."
+          },
+          {
+            "q": "Can you monitor tracking after it’s fixed?",
+            "a": "Yes. A monthly service checks event health, reconciles revenue and validates tracking after each release."
+          }
+        ]
       }
-    ]
+    ],
+    "still": {
+      "text": "Still have a question? Ask me directly, or request the free review.",
+      "cta": "Get my free tracking review"
+    }
   },
   "form": {
     "h2": "Get your free tracking review",

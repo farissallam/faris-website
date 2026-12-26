@@ -181,7 +181,9 @@ export function trackingPage(ctx, lang, h) {
     <div class="wrap narrow">
       <h2 id="faq-h">${esc(t.faq.h2)}</h2>
       <div class="faq">${t.faq.items.map(faqItem).join("")}</div>
-      <details class="faq-more" data-expand="faq"><summary>${esc(t.faq.more)}</summary><div class="faq">${t.faq.extra.map(faqItem).join("")}</div></details>
+      <details class="faq-more" data-expand="faq"><summary>${esc(t.faq.more)}</summary><div class="faq-groups">${t.faq.groups.map((/** @type {any} */ g) => `<h3 class="faq-group">${esc(g.h)}</h3><div class="faq">${g.items.map(faqItem).join("")}</div>`).join("")}</div></details>
+      <p class="faq-still">${esc(t.faq.still.text)}</p>
+      <p class="faq-actions">${cta("faq_end", t.faq.still.cta, "btn btn-primary")} ${waLink("faq_end", c(ctx, lang).whatsapp, "link-wa")}</p>
     </div>
   </section>`;
 
@@ -251,7 +253,7 @@ export function trackingPage(ctx, lang, h) {
 
   /* ---- structured data (production only: needs absolute URLs) ---- */
   const url = o ? `${o}${here}` : "";
-  const faqAll = [...t.faq.items, ...t.faq.extra];
+  const faqAll = [...t.faq.items, ...t.faq.groups.flatMap((/** @type {any} */ g) => g.items)];
   const jsonld = o
     ? [
         {
