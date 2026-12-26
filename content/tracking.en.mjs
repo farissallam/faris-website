@@ -144,7 +144,19 @@ export const trackingEn = {
       "cta": "Get my free tracking review",
       "expand": "Show the screenshot",
       "close": "Close",
-      "crumb": "Breadcrumb"
+      "crumb": "Breadcrumb",
+      "glance": "At a glance",
+      "result": "Result",
+      "jump": "On this page",
+      "jumpItems": {
+        "found": "Findings",
+        "did": "Fixes",
+        "evidence": "Evidence",
+        "results": "Results",
+        "open": "Limits"
+      },
+      "shots": "Evidence: {n} screenshots",
+      "midCta": "Want this kind of clarity for your app?"
     },
     "cases": [
       {

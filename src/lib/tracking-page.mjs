@@ -132,6 +132,7 @@ export function trackingPage(ctx, lang, h) {
       const s = k.summary;
       const loc = CASE_LOC[k.id];
       const href = casePath(lang, k.id);
+      const shots = k.evidence.reduce((/** @type {number} */ n, /** @type {any} */ e) => n + (e.single ? 1 : 2), 0);
       return `<article class="case-card" id="${k.id}" aria-labelledby="${k.id}-h" data-case-study="${k.id}">
         <span class="chip">${esc(k.tag)}</span>
         <h3 id="${k.id}-h">${esc(s.headline)}</h3>
@@ -140,7 +141,8 @@ export function trackingPage(ctx, lang, h) {
         <p><strong>${esc(L.solution)}.</strong> ${esc(s.solution)}</p>
         <figure class="shot shot-card"><a class="shot-link" href="${evidence[s.visual.image].src}" data-evidence="${k.id}-summary" data-case-name="${k.id}" data-lb aria-label="${esc(s.visual.caption)}">${img(s.visual.image, s.visual.alt)}</a><figcaption>${esc(s.visual.caption)}</figcaption></figure>
         <details class="case-more" data-expand="${k.id}"><summary>${esc(L.context)}</summary><p class="small">${esc(k.meta)}</p><p class="small">${esc(s.caveat)}</p></details>
-        <p class="case-actions"><a class="btn btn-ghost-dark" href="${href}" data-case-open="${k.id}">${esc(L.view)}</a> ${cta(`after_case_study_${loc}`, L.cta, "btn btn-navy")}</p>
+        <p class="case-link"><a class="arrow-link" href="${href}" data-case-open="${k.id}">${esc(L.view)}</a> <span class="shots-count">${esc(L.shots.replace("{n}", String(shots)))}</span></p>
+        <p class="case-cta">${cta(`after_case_study_${loc}`, L.cta, "btn btn-navy")}</p>
       </article>`;
     })
     .join("\n      ");
@@ -353,16 +355,29 @@ export function trackingCasePage(ctx, lang, id, h) {
       <p>${cta(`case_top_${loc}`, L.cta)}</p>
     </div>
   </header>
-  <section class="section band-paper">
+  <section class="glance band-paper" aria-labelledby="glance-h">
+    <div class="wrap narrow">
+      <h2 id="glance-h" class="glance-h">${esc(L.glance)}</h2>
+      <dl class="glance-rows">
+        <div><dt>${esc(L.problem)}</dt><dd>${esc(k.summary.problem)}</dd></div>
+        <div><dt>${esc(L.solution)}</dt><dd>${esc(k.summary.solution)}</dd></div>
+        <div><dt>${esc(L.result)}</dt><dd><ul class="results">${k.summary.results.map((/** @type {any} */ r) => `<li><strong dir="ltr">${esc(r.value)}</strong><span>${esc(r.label)}</span></li>`).join("")}</ul></dd></div>
+      </dl>
+      <p class="glance-caveat">${esc(k.summary.caveat)}</p>
+      <nav class="jump" aria-label="${esc(L.jump)}"><span>${esc(L.jump)}</span>${["found", "did", "evidence", "results", "open"].map((x) => `<a href="#${id}-${x}">${esc(L.jumpItems[x])}</a>`).join("")}</nav>
+    </div>
+  </section>
+  <section class="section band-paper case-main">
     <div class="wrap narrow case-body">
-      <h2>${esc(L.found)}</h2>${list(k.found)}
-      <h2>${esc(L.did)}</h2>${list(k.did)}
-      <h2>${esc(L.evidence)}</h2>
+      <h2 id="${id}-found">${esc(L.found)}</h2>${list(k.found)}
+      <h2 id="${id}-did">${esc(L.did)}</h2>${list(k.did)}
+      <aside class="mid-cta"><p>${esc(L.midCta)}</p>${cta(`case_mid_${loc}`, L.cta, "btn btn-primary")}</aside>
+      <h2 id="${id}-evidence">${esc(L.evidence)}</h2>
       ${evBlocks}
       <p class="img-note">${esc(L.imageNote)}</p>
-      <h2>${esc(L.results)}</h2>
+      <h2 id="${id}-results">${esc(L.results)}</h2>
       <ul class="results">${k.results.map((/** @type {any} */ r) => `<li><strong dir="ltr">${esc(r.value)}</strong><span>${esc(r.label)}</span></li>`).join("")}</ul>
-      <div class="open"><h2>${esc(L.open)}</h2>${list(k.open)}</div>
+      <div class="open" id="${id}-open"><h2>${esc(L.open)}</h2>${list(k.open)}</div>
       <p class="role"><strong>${esc(L.role)}:</strong> ${esc(k.role)}</p>
     </div>
   </section>
