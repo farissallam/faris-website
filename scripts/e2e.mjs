@@ -409,6 +409,25 @@ for (const lang of ["en", "ar"]) {
     await ctx.close();
   });
 
+  await step(`${lang}: desktop layout: the form is one full-width column (not squeezed), centred; steps and stats align; no overflow at 1024, 1280, 1440, 1920`, async () => {
+    for (const w of [1024, 1280, 1440, 1920]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto(`${base}/${lang}/mobile-app-tracking/`, { waitUntil: "networkidle" });
+      const m = await page.evaluate(() => {
+        const r = (s) => document.querySelector(s).getBoundingClientRect();
+        const card = r(".form-card"), field = r("#t-name"), top = [...document.querySelectorAll(".steps .step")].map((e) => Math.round(e.querySelector("h3").getBoundingClientRect().top));
+        const nums = [...document.querySelectorAll(".stats strong")].map((e) => Math.round(e.getBoundingClientRect().top));
+        return { cardW: card.width, centre: Math.abs((card.left + card.width / 2) - innerWidth / 2), fieldW: field.width, cardInner: card.width - 2 * 32, overflow: document.documentElement.scrollWidth - innerWidth, stepSpread: Math.max(...top) - Math.min(...top), statSpread: Math.max(...nums) - Math.min(...nums) };
+      });
+      assert.ok(m.cardW >= 500 && m.cardW <= 660, `${w}: form card is ${m.cardW}px wide`);
+      assert.ok(m.centre <= 2, `${w}: form card centred (off by ${m.centre})`);
+      assert.ok(m.fieldW >= m.cardW - 120, `${w}: first field fills the card (${m.fieldW} of ${m.cardW})`);
+      assert.ok(m.overflow <= 0, `${w}: overflow ${m.overflow}`);
+      assert.ok(m.stepSpread <= 4 && m.statSpread <= 4, `${w}: step titles (${m.stepSpread}px) and stat numerals (${m.statSpread}px) line up`);
+      await ctx.close();
+    }
+  });
   await step(`${lang}: no horizontal overflow or console errors on landing and case pages at 320, 360, 375, 412, 430, tablet; header does not wrap`, async () => {
     for (const [w, h] of [[320, 568], [360, 800], [375, 812], [412, 915], [430, 932], [768, 1024], [1440, 900]]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: w < 700, hasTouch: w < 700 });
