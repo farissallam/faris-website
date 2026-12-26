@@ -19,16 +19,16 @@ export const trackingEn = {
   },
   "hero": {
     "eyebrow": "Mobile app tracking & attribution",
-    "h1": "Do you know which ads bring you paying customers?",
-    "lede": "I help mobile app teams find and fix missing conversions, wrong revenue numbers and attribution gaps, so growth decisions rest on data you can trust.",
+    "lede": "I find and fix gaps in your app’s conversion and revenue tracking, so you can make decisions based on reliable data.",
     "ctaPrimary": "Get my free tracking review",
     "ctaSecondary": "See real results",
     "micro": [
-      "Free 15-minute review",
-      "No account access needed",
+      "15 minutes",
+      "No account access",
       "No obligation"
     ],
-    "trust": "Hands-on with AppsFlyer, SKAdNetwork, Meta, Google Ads, TikTok, Snapchat, X and Apple Ads"
+    "h1Lead": "Which ads bring you",
+    "h1Key": "paying customers?"
   },
   "proofStrip": {
     "h2": "Real results from real apps",
@@ -49,7 +49,11 @@ export const trackingEn = {
         "project": "Services marketplace · Australia"
       }
     ],
-    "link": "See the evidence"
+    "link": "See the evidence",
+    "platforms": {
+      "label": "Hands-on with",
+      "text": "AppsFlyer, SKAdNetwork, Meta, Google Ads, TikTok, Snapchat, X and Apple Ads"
+    }
   },
   "problems": {
     "h2": "Is your app tracking telling you the full story?",
@@ -76,17 +80,9 @@ export const trackingEn = {
     "note": "Different numbers across platforms don’t automatically mean broken tracking. Finding out which it is, is the point of the review."
   },
   "review": {
-    "h2": "Here’s what you’ll get for free",
-    "lead": "A short, personal look at your app’s tracking. Not an automated scan, and not a full audit.",
-    "includes": [
-      "Three measurement risks specific to your app, worth investigating",
-      "The conversion events most important to validate first",
-      "Possible revenue tracking gaps",
-      "Questions to put to your development team",
-      "Recommended next steps, or an honest “no deeper work needed”"
-    ],
-    "noAccess": "No passwords, no admin access and no customer data. I work from your app listing and a short conversation.",
-    "sampleCta": "View sample review",
+    "h2": "Your free review includes",
+    "lead": "A short, personal look at your tracking.",
+    "sampleCta": "See a sample review",
     "cta": "Get my personalised review",
     "sample": {
       "label": "Illustrative example · not a real client",
@@ -103,6 +99,24 @@ export const trackingEn = {
       "nextH": "Recommended next step",
       "next": "Validate the booking and payment events against your backend before changing any campaign.",
       "close": "Your review covers your own app, with the same kind of specific questions."
+    },
+    "items": [
+      {
+        "title": "3 measurement risks",
+        "text": "Specific to your app, and worth checking first."
+      },
+      {
+        "title": "Key conversion events",
+        "text": "The events that drive revenue, and any possible revenue gaps."
+      },
+      {
+        "title": "Clear next steps",
+        "text": "Questions for your developers, or an honest “no deeper work needed”."
+      }
+    ],
+    "note": {
+      "strong": "A preliminary review, not a full audit.",
+      "text": "No passwords, admin access or customer data."
     }
   },
   "proof": {

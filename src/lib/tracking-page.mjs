@@ -60,17 +60,20 @@ export function trackingPage(ctx, lang, h) {
   const here = pagePath(lang, "tracking");
   const hero = t.hero;
 
-  /* ---- hero: one headline, one action, reassurance next to it, evidence one tap away ---- */
-  const heroHtml = `<header class="page-head band-navy t-hero">
-    <div class="wrap">
-      <p class="eyebrow">${esc(hero.eyebrow)}</p>
-      <h1>${esc(hero.h1)}</h1>
-      <p class="lede">${esc(hero.lede)}</p>
-      <div class="hero-cta">${cta("hero_primary", hero.ctaPrimary, "btn btn-primary btn-block")}
-        <ul class="micro">${hero.micro.map((/** @type {string} */ m) => `<li>${esc(m)}</li>`).join("")}</ul>
-        <p class="hero-links"><a class="arrow-link" href="#proof" data-cta="hero_secondary">${esc(hero.ctaSecondary)}</a> <span aria-hidden="true">·</span> ${waLink("hero", c(ctx, lang).whatsapp, "link-wa")}</p>
+  /* ---- hero: a quiet label, a two-tier headline (the key phrase is the loudest thing on screen), one action ---- */
+  const av = cfg.assets.avatar;
+  const heroHtml = `<header class="t-hero">
+    <div class="wrap t-hero-grid">
+      <div class="t-hero-copy">
+        <p class="hero-id"><img class="avatar-xs" src="${av.w640}" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="eyebrow">${esc(hero.eyebrow)}</span></p>
+        <h1><span class="h1-lead">${esc(hero.h1Lead)}</span> <span class="h1-key">${esc(hero.h1Key)}</span></h1>
+        <p class="lede">${esc(hero.lede)}</p>
+        <div class="hero-cta">${cta("hero_primary", hero.ctaPrimary, "btn btn-primary btn-block")}
+          <ul class="micro">${hero.micro.map((/** @type {string} */ m) => `<li>${esc(m)}</li>`).join("")}</ul>
+          <p class="hero-links"><a class="arrow-link" href="#proof" data-cta="hero_secondary">${esc(hero.ctaSecondary)}</a> <span aria-hidden="true">·</span> ${waLink("hero", c(ctx, lang).whatsapp, "link-wa")}</p>
+        </div>
       </div>
-      <p class="trust-line">${esc(hero.trust)}</p>
+      <div class="hero-photo"><img src="${av.w640}" width="640" height="640" alt="${esc(ctx.langs[lang].ui.avatarAlt)}" loading="lazy" decoding="async"></div>
     </div>
   </header>`;
 
@@ -78,12 +81,13 @@ export function trackingPage(ctx, lang, h) {
     <div class="wrap">
       <h2 id="strip-h" class="strip-h">${esc(t.proofStrip.h2)}</h2>
       <ul class="stats">${t.proofStrip.items.map((/** @type {any} */ s) => `<li><strong dir="ltr">${esc(s.value)}</strong><span>${esc(s.label)}</span><em>${esc(s.project)}</em></li>`).join("")}</ul>
+      <p class="platforms"><span>${esc(t.proofStrip.platforms.label)}</span> ${esc(t.proofStrip.platforms.text)}</p>
     </div>
   </section>`;
 
   /* ---- problems + consequences, one section ---- */
   const pr = t.problems;
-  const problems = `<section class="section band-paper" aria-labelledby="prob-h">
+  const problems = `<section class="section" aria-labelledby="prob-h">
     <div class="wrap">
       <h2 id="prob-h">${esc(pr.h2)}</h2>
       <p class="lede">${esc(pr.intro)}</p>
@@ -95,14 +99,15 @@ export function trackingPage(ctx, lang, h) {
 
   /* ---- the free review, made tangible with a sample ---- */
   const r = t.review, sm = r.sample;
-  const review = `<section class="section band-navy" id="free-review" aria-labelledby="rev-h">
+  const review = `<section class="section band-soft" id="free-review" aria-labelledby="rev-h">
     <div class="wrap">
       <h2 id="rev-h">${esc(r.h2)}</h2>
       <p class="lede">${esc(r.lead)}</p>
-      ${list(r.includes, "ticks")}
-      <p class="soft-on-dark">${esc(r.noAccess)}</p>
+      <ol class="review-rows">${r.items.map((/** @type {any} */ i) => `<li><div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></li>`).join("")}</ol>
+      <p class="review-note"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3zm-3 9l2 2 4-4"/></svg><span><strong>${esc(r.note.strong)}</strong> ${esc(r.note.text)}</span></p>
+      <p class="after-sample">${cta("free_review_section", r.cta, "btn btn-primary")}</p>
       <details class="sample" data-sample>
-        <summary><span class="btn btn-ghost">${esc(r.sampleCta)}</span></summary>
+        <summary><span class="sample-toggle">${esc(r.sampleCta)}</span></summary>
         <article class="sample-doc" aria-labelledby="sample-h">
           <p class="chip">${esc(sm.label)}</p>
           <h3 id="sample-h">${esc(sm.h3)}</h3>
@@ -117,7 +122,6 @@ export function trackingPage(ctx, lang, h) {
           <p>${cta("sample_review", r.cta, "btn btn-primary")}</p>
         </article>
       </details>
-      <p class="after-sample">${cta("free_review_section", r.cta, "btn btn-primary")}</p>
     </div>
   </section>`;
 
@@ -204,7 +208,7 @@ export function trackingPage(ctx, lang, h) {
           <h3>${esc(sx.nextH)}</h3>
           <ol class="steps-inline">${sx.next.map((/** @type {string} */ n) => `<li>${esc(n)}</li>`).join("")}</ol>`;
 
-  const form = `<section class="section band-soft" id="review" aria-labelledby="form-h">
+  const form = `<section class="section band-paper" id="review" aria-labelledby="form-h">
     <div class="wrap contact-grid">
       <div class="form-card" data-form-card>
         <h2 id="form-h">${esc(f.h2)}</h2>
@@ -282,6 +286,7 @@ export function trackingPage(ctx, lang, h) {
     alternates: h.pairs("tracking"),
     switchHref: pagePath(otherLang(lang), "tracking"),
     bodyClass: "page-tracking",
+    themeColor: "#FFFFFF",
     preloadAvatar: false,
     headerCta: { href: "#review", label: t.header.cta, loc: "header" },
     body: `<main id="main" tabindex="-1" data-page-type="tracking_landing" data-service="${SERVICE}" data-lang="${lang}" data-variant="base" data-case-paths="${esc(JSON.stringify(Object.fromEntries(CASE_IDS.map((id) => [id, casePath(lang, id)]))))}">
@@ -338,7 +343,7 @@ export function trackingCasePage(ctx, lang, id, h) {
 
   const other = t.proof.cases.find((/** @type {any} */ x) => x.id !== id);
   const body = `<main id="main" tabindex="-1" data-page-type="tracking_case_study" data-service="${SERVICE}" data-lang="${lang}" data-case-study="${id}">
-  <header class="page-head band-navy case-page-head">
+  <header class="page-head band-soft case-page-head">
     <div class="wrap narrow">
       <nav class="crumbs" aria-label="${esc(L.crumb)}"><a href="${landing}">${esc(t.footerLabel)}</a></nav>
       <span class="chip">${esc(k.tag)}</span>
@@ -361,7 +366,7 @@ export function trackingCasePage(ctx, lang, id, h) {
       <p class="role"><strong>${esc(L.role)}:</strong> ${esc(k.role)}</p>
     </div>
   </section>
-  <section class="section band-navy center" aria-labelledby="cc-h">
+  <section class="section band-soft center" aria-labelledby="cc-h">
     <div class="wrap narrow">
       <h2 id="cc-h">${esc(t.closing.h2)}</h2>
       <p class="lede">${esc(t.closing.text)}</p>
@@ -388,6 +393,7 @@ export function trackingCasePage(ctx, lang, id, h) {
     ],
     switchHref: casePath(otherLang(lang), id),
     bodyClass: "page-tracking page-case",
+    themeColor: "#FFFFFF",
     headerCta: { href: `${landing}#review`, label: t.header.cta, loc: "header" },
     body,
     afterBody: `${sticky}\n${lightbox(t.proof.labels.close)}`,
